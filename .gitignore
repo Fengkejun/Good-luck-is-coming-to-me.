@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+vue-app/node_modules/
+
+# 构建产物（可重新生成）
+vue-app/dist/
+dist/
+
+# 开发截图（体积大，非源码）
+shot*.png
+
+# 备份文件
+*.bak
+*.bak_*
+*.bak-*
+*.bak2_*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 日志与临时
+*.log
+/tmp/
+
+# 本地密钥（绝不入库）
+*.key
+.env
+.env.*

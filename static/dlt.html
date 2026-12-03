@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a11">
+<title>大乐透选号辅助器 · 小微</title>
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body data-game="dlt">
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker"><i></i>基于真实开奖数据的结构分析 · 不预测号码</div>
+    <h1><span class="g" id="gName">大乐透</span> <span style="color:#eef2ff">选号辅助器</span></h1>
+    <p id="gRules">前区 35 选 5 + 后区 12 选 2，追加投注可提升单注奖金。一等奖概率 1/21,425,712。</p>
+  </div>
+
+  <nav class="gameNav" id="gameNav"><button type="button" class="gnav" data-game="ssq">双色球</button><button type="button" class="gnav on" data-game="dlt">大乐透</button><button type="button" class="gnav" data-game="qlc">七乐彩</button><button type="button" class="gnav" data-game="kl8">快乐8</button><button type="button" class="gnav" data-game="pl3">排列3</button></nav>
+
+  <div class="truth">
+    <div class="ic">!</div>
+    <div>一等奖概率固定为 <span class="prob" id="gProb">1 / 21,425,712</span>，每期开奖是独立随机事件，任何"分析"都不能提高中奖率。本工具用历史数据做<b>结构贴合度筛选</b>与<b>平分风险规避</b>，评分只代表"结构是否常见、是否容易被别人同样选中"。买彩娱乐，量力而行。</div>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card" id="summaryCard">
+        <h2><span class="dot"></span>当前参数 <span class="hint" id="paramState">来自「默认推荐（历史高频结构）」</span></h2>
+        <div class="psum" id="paramSummary"><div class="psum-item"><span>和值</span><b>58 ~ 118</b></div><div class="psum-item"><span>奇数</span><b>1 ~ 4</b></div><div class="psum-item"><span>大号</span><b>1 ~ 4</b></div><div class="psum-item"><span>跨度</span><b>13 ~ 32</b></div><div class="psum-item"><span>组数</span><b>10</b></div></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="dot"></span>推荐配置 <span class="hint">选中后参数自动同步</span></h2>
+        <div class="presets" id="presets"><label class="preset on" data-id="recommended">
+  <input type="radio" name="preset" value="recommended" checked>
+  <div class="pbody"><div class="pt">默认推荐（历史高频结构）</div><div class="pd">前区和值 66-117 · 奇偶 2-4 · 大小 2-4 · 后区跨度 1-8</div></div>
+</label>
+<label class="preset" data-id="lotto_mean">
+  <input type="radio" name="preset" value="lotto_mean">
+  <div class="pbody"><div class="pt">均值回归（贴近平均值）</div><div class="pd">前区和值 80-100（历史均值 88.3）</div></div>
+</label>
+<label class="preset" data-id="balanced">
+  <input type="radio" name="preset" value="balanced">
+  <div class="pbody"><div class="pt">均衡保守（最易出结构）</div><div class="pd">奇偶 2:3/3:2 · 大小 2:3/3:2 为主</div></div>
+</label>
+<label class="preset" data-id="wide">
+  <input type="radio" name="preset" value="wide">
+  <div class="pbody"><div class="pt">广覆盖（组合分散）</div><div class="pd">和值放宽 50-130 · 跨度 15-33</div></div>
+</label>
+<label class="preset" data-id="crowd_free">
+  <input type="radio" name="preset" value="crowd_free">
+  <div class="pbody"><div class="pt">避拥挤（少人同买）</div><div class="pd">排除生日号/等差/同尾 · 前区跨区分散</div></div>
+</label></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="dot"></span>选号参数 <span class="hint">可手动微调</span></h2>
+        <div id="paramDynamic"><div class="field">
+      <div class="lab"><span>和值区间</span><b><span id="vSum">58 ~ 118</span></b></div>
+      <div class="duo"><input type="number" id="sumMin" value="58"><input type="number" id="sumMax" value="118"></div>
+    </div><div class="field">
+      <div class="lab"><span>奇数个数</span><b><span id="vOdd">1 ~ 4</span></b></div>
+      <div class="duo"><input type="number" id="oddMin" value="1"><input type="number" id="oddMax" value="4"></div>
+    </div><div class="field">
+      <div class="lab"><span>大号个数</span><b><span id="vBig">1 ~ 4</span></b></div>
+      <div class="duo"><input type="number" id="bigMin" value="1"><input type="number" id="bigMax" value="4"></div>
+    </div><div class="field">
+      <div class="lab"><span>跨度区间</span><b><span id="vSpan">13 ~ 32</span></b></div>
+      <div class="duo"><input type="number" id="spanMin" value="13"><input type="number" id="spanMax" value="32"></div>
+    </div><div class="field"><div class="lab"><span>最大连号 ≤</span><b><span id="vConsec">3</span></b></div>
+    <input type="range" id="consec" min="1" max="8" step="1" value="3"></div><div class="field" style="margin-bottom:0"><div class="lab"><span>生成组数</span><b><span id="vCount">10</span></b></div>
+    <input type="range" id="count" min="1" max="30" step="1" value="10"></div></div>
+        <div class="field" style="margin-bottom:12px">
+          <div class="lab"><span>结构贴合阈值</span><b><span id="vFit">75</span></b></div>
+          <input type="range" id="fitFloor" min="50" max="92" step="1" value="75">
+        </div>
+        <div class="btnrow">
+          <button type="button" class="primary" id="gen">生成号码</button>
+          <button type="button" class="ghost" id="keep">保留所选</button>
+        </div>
+        <div class="btnrow2">
+          <button type="button" class="ghost" id="pasteBtn">粘贴号码分析</button>
+          <button type="button" class="ghost" id="analyzeAll">分析所选</button>
+          <button type="button" class="ghost" id="copySel">复制所选</button>
+          <button type="button" class="ghost" id="copyAll">全复制</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span class="dot"></span>数据概览</h2>
+        <div class="stats">
+          <div class="stat"><div class="k">历史期数</div><div class="v" id="sN">-</div></div>
+          <div class="stat"><div class="k">最新期号</div><div class="v" id="sLatest">-</div></div>
+          <div class="stat"><div class="k">开奖日期</div><div class="v" id="sDate">-</div></div>
+          <div class="stat"><div class="k">起始期号</div><div class="v" id="sFirst">-</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="tabs">
+        <button type="button" class="tab on" data-tab="pick">推荐号码</button>
+        <button type="button" class="tab" data-tab="freq">号码频次</button>
+        <button type="button" class="tab" data-tab="omit">遗漏分析</button>
+        <button type="button" class="tab" data-tab="recent">最近开奖</button>
+      </div>
+
+      <div class="pane" id="pane-pick">
+        <div class="card" style="margin-top:0">
+          <div class="tickets" id="result"><div class="ticket sel" data-i="0">
+  <div class="pick"></div>
+  <span class="idx">1</span>
+  <div class="balls"><span class="ball r">07</span><span class="ball r">17</span><span class="ball r">18</span><span class="ball r">23</span><span class="ball r">32</span><span class="sep">|</span><span class="ball b">01</span><span class="ball b">08</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 92</span>
+    <button type="button" class="view-btn" data-view="0">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="1">
+  <div class="pick"></div>
+  <span class="idx">2</span>
+  <div class="balls"><span class="ball r">07</span><span class="ball r">10</span><span class="ball r">19</span><span class="ball r">22</span><span class="ball r">34</span><span class="sep">|</span><span class="ball b">03</span><span class="ball b">04</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 87</span>
+    <button type="button" class="view-btn" data-view="1">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="2">
+  <div class="pick"></div>
+  <span class="idx">3</span>
+  <div class="balls"><span class="ball r">05</span><span class="ball r">07</span><span class="ball r">13</span><span class="ball r">33</span><span class="ball r">34</span><span class="sep">|</span><span class="ball b">02</span><span class="ball b">06</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 87</span>
+    <button type="button" class="view-btn" data-view="2">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="3">
+  <div class="pick"></div>
+  <span class="idx">4</span>
+  <div class="balls"><span class="ball r">01</span><span class="ball r">11</span><span class="ball r">17</span><span class="ball r">28</span><span class="ball r">30</span><span class="sep">|</span><span class="ball b">06</span><span class="ball b">07</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 86</span>
+    <button type="button" class="view-btn" data-view="3">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="4">
+  <div class="pick"></div>
+  <span class="idx">5</span>
+  <div class="balls"><span class="ball r">01</span><span class="ball r">13</span><span class="ball r">15</span><span class="ball r">32</span><span class="ball r">33</span><span class="sep">|</span><span class="ball b">04</span><span class="ball b">10</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 85</span>
+    <button type="button" class="view-btn" data-view="4">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="5">
+  <div class="pick"></div>
+  <span class="idx">6</span>
+  <div class="balls"><span class="ball r">04</span><span class="ball r">05</span><span class="ball r">09</span><span class="ball r">21</span><span class="ball r">28</span><span class="sep">|</span><span class="ball b">06</span><span class="ball b">12</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 79</span>
+    <button type="button" class="view-btn" data-view="5">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="6">
+  <div class="pick"></div>
+  <span class="idx">7</span>
+  <div class="balls"><span class="ball r">09</span><span class="ball r">16</span><span class="ball r">19</span><span class="ball r">28</span><span class="ball r">29</span><span class="sep">|</span><span class="ball b">02</span><span class="ball b">04</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 79</span>
+    <button type="button" class="view-btn" data-view="6">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="7">
+  <div class="pick"></div>
+  <span class="idx">8</span>
+  <div class="balls"><span class="ball r">02</span><span class="ball r">07</span><span class="ball r">19</span><span class="ball r">23</span><span class="ball r">28</span><span class="sep">|</span><span class="ball b">10</span><span class="ball b">11</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 77</span>
+    <button type="button" class="view-btn" data-view="7">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="8">
+  <div class="pick"></div>
+  <span class="idx">9</span>
+  <div class="balls"><span class="ball r">03</span><span class="ball r">13</span><span class="ball r">16</span><span class="ball r">27</span><span class="ball r">29</span><span class="sep">|</span><span class="ball b">03</span><span class="ball b">11</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 77</span>
+    <button type="button" class="view-btn" data-view="8">查看分析</button>
+  </div>
+</div>
+<div class="ticket sel" data-i="9">
+  <div class="pick"></div>
+  <span class="idx">10</span>
+  <div class="balls"><span class="ball r">03</span><span class="ball r">07</span><span class="ball r">23</span><span class="ball r">24</span><span class="ball r">29</span><span class="sep">|</span><span class="ball b">05</span><span class="ball b">08</span></div>
+  <div class="meta">
+    <span class="score s-hi">贴合 77</span>
+    <button type="button" class="view-btn" data-view="9">查看分析</button>
+  </div>
+</div></div>
+          <div class="footnote">共 10 组 · 尝试 25 次 · 评分只反映结构是否常见，不改变中奖概率</div>
+        </div>
+      </div>
+      <div class="pane" id="pane-freq" style="display:none"><div class="card" style="margin-top:0"><div id="freqBox" class="empty">需要启用 JS 才能看到频次图</div></div></div>
+      <div class="pane" id="pane-omit" style="display:none"><div class="card" style="margin-top:0"><div id="omitBox" class="empty">需要启用 JS 才能看到遗漏图</div></div></div>
+      <div class="pane" id="pane-recent" style="display:none"><div class="card" style="margin-top:0"><div id="recentBox" class="empty">需要启用 JS 才能看到历史</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-head"><span class="ttl" id="modalTitle">结构分析</span><button type="button" class="x" data-close>&times;</button></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot"><button type="button" class="primary" id="modalCopy">复制所选</button><button type="button" class="ghost" data-close>关闭</button></div>
+  </div>
+</div>
+
+<div class="modal" id="pasteModal">
+  <div class="modal-box">
+    <div class="modal-head"><span class="ttl">粘贴号码分析 · <span id="pmGame">大乐透</span></span><button type="button" class="x" data-pclose>&times;</button></div>
+    <div class="modal-body" id="pasteBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="primary" id="pmAnalyze">开始分析</button>
+      <button type="button" class="ghost" id="pmUse">用优化后号码再生成</button>
+      <button type="button" class="ghost" id="pmCopy">复制优化结果</button>
+      <button type="button" class="ghost" data-pclose>关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 多游戏配置：规则 / 结构统计 / 结构维度 / 评分侧重点 =====
+ * 所有概率与结构参数均来自本地真实开奖数据统计（快照见 data/*_history.json）
+ */
+
+const GAMES = {
+  ssq: {
+    key: 'ssq', name: '双色球', en: 'SSQ', file: 'ssq_history.json',
+    main: { label: '红球', pick: 6, max: 33, cls: 'r' },
+    extra: { label: '蓝球', pick: 1, max: 16, cls: 'b' },
+    jackpot: '1 / 17,721,088',
+    rules: '红球 33 选 6 + 蓝球 16 选 1，共 2 元/注。一等奖概率 1/17,721,088。',
+    presets: [
+      { id: 'recommended', name: '默认推荐（历史高频结构）', desc: '和值 78-126 · 奇偶 2-4 · 大小 2-4 · 每区至少 1 个' },
+      { id: 'lotto_mean', name: '均值回归（贴近平均值）', desc: '和值 90-116 · 奇偶 2-4 · 跨度 20-30' },
+      { id: 'balanced', name: '均衡保守（最易出结构）', desc: '奇偶 3:3 或 2:4 · 大小 3:3 或 2:4 · 三区 2-2-2 优先' },
+      { id: 'wide', name: '广覆盖（组合分散）', desc: '和值放宽 60-145 · 跨度 15-32 · 优先组间低重号' },
+      { id: 'crowd_free', name: '避拥挤（少人同买）', desc: '排除生日号/等差/同尾 · 和值 75-130' },
+    ],
+    defaultPreset: 'recommended',
+    filterKeys: ['sum', 'odd', 'big', 'span', 'zone', 'consec'],
+  },
+
+  dlt: {
+    key: 'dlt', name: '大乐透', en: 'DLT', file: 'dlt_history.json',
+    main: { label: '前区', pick: 5, max: 35, cls: 'r' },
+    extra: { label: '后区', pick: 2, max: 12, cls: 'b' },
+    jackpot: '1 / 21,425,712',
+    rules: '前区 35 选 5 + 后区 12 选 2，追加投注可提升单注奖金。一等奖概率 1/21,425,712。',
+    presets: [
+      { id: 'recommended', name: '默认推荐（历史高频结构）', desc: '前区和值 66-117 · 奇偶 2-4 · 大小 2-4 · 后区跨度 1-8' },
+      { id: 'lotto_mean', name: '均值回归（贴近平均值）', desc: '前区和值 80-100（历史均值 88.3）' },
+      { id: 'balanced', name: '均衡保守（最易出结构）', desc: '奇偶 2:3/3:2 · 大小 2:3/3:2 为主' },
+      { id: 'wide', name: '广覆盖（组合分散）', desc: '和值放宽 50-130 · 跨度 15-33' },
+      { id: 'crowd_free', name: '避拥挤（少人同买）', desc: '排除生日号/等差/同尾 · 前区跨区分散' },
+    ],
+    defaultPreset: 'recommended',
+    filterKeys: ['sum', 'odd', 'big', 'span', 'consec'],
+  },
+
+  qlc: {
+    key: 'qlc', name: '七乐彩', en: 'QLC', file: 'qlc_history.json',
+    main: { label: '基本号', pick: 7, max: 30, cls: 'r' },
+    extra: { label: '特别号', pick: 1, max: 30, cls: 'b' },
+    jackpot: '1 / 2,035,800',
+    rules: '30 选 7 个基本号 + 1 个特别号，每周一三五开奖。一等奖概率 1/2,035,800。',
+    presets: [
+      { id: 'recommended', name: '默认推荐（历史高频结构）', desc: '和值 92-124 · 奇偶 3-5 · 大小 3-5 · 三区 0 空缺' },
+      { id: 'lotto_mean', name: '均值回归（贴近平均值）', desc: '和值 100-116（历史均值 108.2）' },
+      { id: 'balanced', name: '均衡保守（最易出结构）', desc: '奇偶 4:3 或 3:4 · 大小 4:3 或 3:4' },
+      { id: 'wide', name: '广覆盖（组合分散）', desc: '和值放宽 75-140 · 跨度 18-29' },
+      { id: 'crowd_free', name: '避拥挤（少人同买）', desc: '排除全小号/等差/同尾集中' },
+    ],
+    defaultPreset: 'recommended',
+    filterKeys: ['sum', 'odd', 'big', 'span', 'zone', 'consec'],
+  },
+
+  kl8: {
+    key: 'kl8', name: '快乐8', en: 'KL8', file: 'kl8_history.json',
+    main: { label: '开奖号', pick: 20, max: 80, cls: 'r' },
+    extra: null,
+    jackpot: '选十中十 1 / 8,911,711',
+    rules: '80 个号码开 20 个。玩法「选一」到「选十」，命中个数决定奖金。选十中十概率 1/8,911,711。',
+    presets: [
+      { id: 'recommended', name: '默认推荐（历史高频结构）', desc: '和值 740-880 · 奇数 8-12 · 大小 8-12 · 四区均衡' },
+      { id: 'lotto_mean', name: '均值回归（贴近平均值）', desc: '和值 780-840（历史均值 809.3）' },
+      { id: 'balanced', name: '均衡保守（最易出结构）', desc: '奇数 10 · 大小各 10 · 四区各 5' },
+      { id: 'wide', name: '广覆盖（组合分散）', desc: '和值放宽 600-1000 · 连号不限' },
+      { id: 'crowd_free', name: '避拥挤（少人同买）', desc: '避开 1-20 全选/生日号密集区' },
+    ],
+    defaultPreset: 'recommended',
+    filterKeys: ['sum', 'odd', 'big', 'zone'],
+  },
+
+  pl3: {
+    key: 'pl3', name: '排列3', en: 'PL3', file: 'pl3_history.json',
+    main: { label: '开奖号', pick: 3, max: 9, cls: 'r', digits: true },
+    extra: null,
+    jackpot: '直选 1 / 1,000',
+    rules: '000-999 三位数，直选中奖 1040 元、组三 346 元、组六 173 元。直选概率 1/1000。',
+    presets: [
+      { id: 'recommended', name: '默认推荐（历史高频结构）', desc: '和值 8-18 · 组六为主（70.8%）' },
+      { id: 'lotto_mean', name: '均值回归（贴近平均值）', desc: '和值 12-16（历史最密集）' },
+      { id: 'balanced', name: '均衡保守（最易出结构）', desc: '奇数 1-2 个 · 组六优先' },
+      { id: 'wide', name: '广覆盖（组合分散）', desc: '含组三（28.3%）与和值 6-22' },
+      { id: 'crowd_free', name: '避拥挤（少人同买）', desc: '排除顺子/豹子/同尾等大众选择' },
+    ],
+    defaultPreset: 'recommended',
+    filterKeys: ['sum', 'odd', 'pattern'],
+  },
+};
+
+/* ---------- 通用采样 ---------- */
+function weightedSample(pool, weights, k) {
+  const items = pool.map((v, i) => ({ v, w: Math.max(weights ? weights[i] : 1, 1e-6) }));
+  const res = [];
+  while (res.length < k && items.length) {
+    const tot = items.reduce((s, x) => s + x.w, 0);
+    let r = Math.random() * tot, idx = 0;
+    for (let i = 0; i < items.length; i++) { r -= items[i].w; if (r <= 0) { idx = i; break; } idx = i; }
+    res.push(items[idx].v); items.splice(idx, 1);
+  }
+  return res;
+}
+const uniqSorted = a => [...new Set(a)].sort((x, y) => x - y);
+
+</script>
+<script>
+/* ===== 通用引擎 v2：支持 ssq / dlt / qlc / kl8 / pl3 =====
+ * 说明：所有筛选基于真实开奖数据的结构统计；概率恒定，不预测号码。
+ */
+const S = {
+  game: 'ssq', G: null, DATA: [], STATS: {},
+  lastGen: [], kept: [], keptN: 0, selected: new Set(),
+  hotSet: new Set(), coldSet: new Set(), maxOmit: 0, avgFreq: 0,
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const pad = n => String(n).padStart(2, '0');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ---------- 数据加载与统计 ---------- */
+async function loadGame(key) {
+  S.game = key; S.G = GAMES[key];
+  const raw = await fetch(`data/${S.G.file}?t=` + Date.now()).then(r => r.json());
+  S.DATA = norm(raw, key);
+  S.STATS = buildStats(S.DATA, S.G);
+  buildPools();
+  return { data: S.DATA, stats: S.STATS };
+}
+
+function norm(raw, key) {
+  const rows = raw.slice().sort((a, b) => (a.code < b.code ? -1 : 1));
+  return rows.map(r => {
+    if (key === 'ssq') return { code: r.code, date: r.date, main: r.red.split(',').map(Number), extra: r.blue ? [Number(r.blue)] : [] };
+    if (key === 'qlc') return { code: r.code, date: r.date, main: r.red.split(',').map(Number), extra: r.blue ? [Number(r.blue)] : [] };
+    if (key === 'kl8') return { code: r.code, date: r.date, main: r.red.split(',').map(Number), extra: [] };
+    if (key === 'dlt') { const n = r.nums.map(Number); return { code: r.code, date: r.date, main: n.slice(0, 5).sort((a, b) => a - b), extra: n.slice(5).sort((a, b) => a - b) }; }
+    if (key === 'pl3') return { code: r.code, date: r.date, main: r.nums.map(Number), extra: [] };
+  });
+}
+
+function acOf(nums) {
+  const d = new Set();
+  for (let i = 0; i < nums.length; i++) for (let j = i + 1; j < nums.length; j++) d.add(nums[j] - nums[i]);
+  return d.size - (nums.length - 1);
+}
+
+function structureOf(nums, G) {
+  const n = nums.length, sorted = nums.slice().sort((a, b) => a - b);
+  const sum = nums.reduce((a, b) => a + b, 0);
+  const odd = nums.filter(v => v % 2).length;
+  const big = nums.filter(v => v > G.main.max / 2).length;
+  const span = sorted[n - 1] - sorted[0];
+  const zonesN = G.main.max <= 10 ? 3 : 3;
+  const zSize = Math.ceil(G.main.max / zonesN);
+  const zone = Array.from({ length: zonesN }, (_, k) => nums.filter(v => v > k * zSize && v <= (k + 1) * zSize).length);
+  let run = 1, maxRun = 1;
+  for (let i = 1; i < n; i++) { if (sorted[i] === sorted[i - 1] + 1) { run++; maxRun = Math.max(maxRun, run); } else run = 1; }
+  const tails = nums.map(v => v % 10);
+  const tailRepeat = tails.length - new Set(tails).size;
+  const ac = acOf(sorted);
+  const birthdayOnly = nums.every(v => v <= 31);
+  const pattern = new Set(nums).size === 1 ? '豹子' : new Set(nums).size === 2 ? '组三' : '组六';
+  return { nums, sum, odd, big, span, zone, maxRun, tailRepeat, ac, birthdayOnly, pattern };
+}
+
+function buildStats(rows, G) {
+  const st = { n: rows.length, sum: {}, span: {}, odd: {}, big: {}, zone: {}, ac: {}, pattern: {} };
+  const inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
+  const mainFreq = {}, extraFreq = {};
+  rows.forEach(r => {
+    const s = structureOf(r.main, G);
+    inc(st.sum, s.sum); inc(st.span, s.span); inc(st.odd, s.odd); inc(st.big, s.big);
+    inc(st.zone, s.zone.join('-')); inc(st.ac, s.ac); if (G.key === 'pl3') inc(st.pattern, s.pattern);
+    r.main.forEach(v => inc(mainFreq, v));
+    r.extra.forEach(v => inc(extraFreq, v));
+  });
+  st.mainFreq = mainFreq; st.extraFreq = extraFreq;
+  // 连号、同尾的真实分布（之前 adjustAdvice 引用 consec 桶但没有统计，永远显示 0%）
+  const runCnt = {}, tailCnt = {}, extraSum = {}, extraSpan = {}, extraOdd = {};
+  rows.forEach(r => {
+    const s = structureOf(r.main, G);
+    inc(runCnt, s.maxRun); inc(tailCnt, s.tailRepeat);
+    if (r.extra && r.extra.length) {
+      const e = r.extra.slice().sort((a, b) => a - b);
+      inc(extraSum, e.reduce((a, b) => a + b, 0));
+      inc(extraSpan, e[e.length - 1] - e[0]);
+      inc(extraOdd, e.filter(v => v % 2).length);
+    }
+  });
+  st.consec = runCnt; st.tail = tailCnt;
+  st.extraSum = extraSum; st.extraSpan = extraSpan; st.extraOdd = extraOdd;
+  return st;
+}
+
+function buildPools() {
+  const recent = S.DATA.slice(-60), G = S.G;
+  const c = {}, ec = {};
+  recent.forEach(r => { r.main.forEach(v => c[v] = (c[v] || 0) + 1); r.extra.forEach(v => ec[v] = (ec[v] || 0) + 1); });
+  const all = Array.from({ length: G.main.max }, (_, i) => i + 1);
+  const topN = Math.max(3, Math.round(G.main.max * 0.24));
+  S.hotSet = new Set(all.slice().sort((a, b) => (c[b] || 0) - (c[a] || 0)).slice(0, topN));
+  S.coldSet = new Set(all.slice().sort((a, b) => (c[a] || 0) - (c[b] || 0)).slice(0, topN));
+  // 全部历史
+  const tf = all.map(v => S.STATS.mainFreq[v] || 0);
+  S.avgFreq = tf.reduce((a, b) => a + b, 0) / tf.length;
+  S.maxFreq = Math.max(...tf); S.minFreq = Math.min(...tf);
+  // 遗漏
+  const omit = {};
+  for (let i = S.DATA.length - 1; i >= 0; i--) {
+    const gap = S.DATA.length - 1 - i;
+    S.DATA[i].main.forEach(v => { if (omit[v] === undefined) omit[v] = gap; });
+  }
+  all.forEach(v => { if (omit[v] === undefined) omit[v] = S.DATA.length; });
+  S.omit = omit;
+  S.maxOmit = Math.max(...Object.values(omit));
+}
+
+/* ---------- 预设参数 ---------- */
+function presetParams(presetId, G) {
+  const P = {
+    ssq: {
+      recommended: { sumMin: 72, sumMax: 132, oddMin: 2, oddMax: 4, bigMin: 2, bigMax: 4, spanMin: 16, spanMax: 32, maxConsec: 2, zoneMode: 'balanced', avoidCrowd: true },
+      lotto_mean: { sumMin: 90, sumMax: 116, oddMin: 2, oddMax: 4, bigMin: 2, bigMax: 4, spanMin: 20, spanMax: 30, maxConsec: 2, zoneMode: 'any', avoidCrowd: true },
+      balanced: { sumMin: 88, sumMax: 118, oddMin: 2, oddMax: 4, bigMin: 2, bigMax: 4, spanMin: 20, spanMax: 30, maxConsec: 2, zoneMode: 'balanced', avoidCrowd: true },
+      wide: { sumMin: 60, sumMax: 145, oddMin: 1, oddMax: 5, bigMin: 1, bigMax: 5, spanMin: 15, spanMax: 32, maxConsec: 3, zoneMode: 'any', avoidCrowd: false },
+      crowd_free: { sumMin: 75, sumMax: 130, oddMin: 2, oddMax: 4, bigMin: 2, bigMax: 4, spanMin: 18, spanMax: 32, maxConsec: 2, zoneMode: 'any', avoidCrowd: true },
+    },
+    dlt: {
+      /* 大乐透参数改为「真实开奖分位」口径（1500 期实测）：
+       * 旧参数把 77% 的真实开奖挡在门外——尤其生日号过滤挡掉 54%。
+       * 现在推荐档 ≈ 覆盖 86% 真实开奖，和纯随机通过率基本持平（诚实：不做预测）。 */
+      recommended: { sumMin: 58, sumMax: 118, oddMin: 1, oddMax: 4, bigMin: 1, bigMax: 4, spanMin: 13, spanMax: 32, maxConsec: 3, zoneMode: 'any', avoidCrowd: false, backSpanMin: 1, backSpanMax: 10, backSumMin: 5, backSumMax: 21 },
+      lotto_mean: { sumMin: 74, sumMax: 104, oddMin: 1, oddMax: 4, bigMin: 1, bigMax: 4, spanMin: 18, spanMax: 31, maxConsec: 3, zoneMode: 'any', avoidCrowd: false, backSpanMin: 1, backSpanMax: 9, backSumMin: 7, backSumMax: 19 },
+      balanced: { sumMin: 66, sumMax: 110, oddMin: 1, oddMax: 4, bigMin: 1, bigMax: 4, spanMin: 16, spanMax: 32, maxConsec: 3, zoneMode: 'balanced', avoidCrowd: false, backSpanMin: 1, backSpanMax: 9, backSumMin: 6, backSumMax: 20 },
+      wide: { sumMin: 45, sumMax: 135, oddMin: 0, oddMax: 5, bigMin: 0, bigMax: 5, spanMin: 10, spanMax: 34, maxConsec: 4, zoneMode: 'any', avoidCrowd: false, backSpanMin: 1, backSpanMax: 11, backSumMin: 3, backSumMax: 23 },
+      crowd_free: { sumMin: 58, sumMax: 125, oddMin: 1, oddMax: 4, bigMin: 1, bigMax: 4, spanMin: 13, spanMax: 33, maxConsec: 3, zoneMode: 'any', avoidCrowd: true, avoidBirthday: false, backSpanMin: 1, backSpanMax: 10, backSumMin: 5, backSumMax: 21 },
+    },
+    qlc: {
+      recommended: { sumMin: 92, sumMax: 124, oddMin: 3, oddMax: 5, bigMin: 3, bigMax: 5, spanMin: 20, spanMax: 29, maxConsec: 3, zoneMode: 'balanced', avoidCrowd: true },
+      lotto_mean: { sumMin: 100, sumMax: 116, oddMin: 3, oddMax: 4, bigMin: 3, bigMax: 4, spanMin: 22, spanMax: 29, maxConsec: 3, zoneMode: 'any', avoidCrowd: true },
+      balanced: { sumMin: 98, sumMax: 118, oddMin: 3, oddMax: 4, bigMin: 3, bigMax: 4, spanMin: 22, spanMax: 29, maxConsec: 3, zoneMode: 'balanced', avoidCrowd: true },
+      wide: { sumMin: 75, sumMax: 140, oddMin: 2, oddMax: 5, bigMin: 2, bigMax: 5, spanMin: 18, spanMax: 29, maxConsec: 4, zoneMode: 'any', avoidCrowd: false },
+      crowd_free: { sumMin: 90, sumMax: 126, oddMin: 3, oddMax: 5, bigMin: 3, bigMax: 5, spanMin: 20, spanMax: 29, maxConsec: 3, zoneMode: 'any', avoidCrowd: true },
+    },
+    kl8: {
+      recommended: { sumMin: 700, sumMax: 920, oddMin: 7, oddMax: 13, bigMin: 7, bigMax: 13, spanMin: 55, spanMax: 79, maxConsec: 4, zoneMode: 'balanced', avoidCrowd: true },
+      lotto_mean: { sumMin: 770, sumMax: 850, oddMin: 8, oddMax: 12, bigMin: 8, bigMax: 12, spanMin: 60, spanMax: 79, maxConsec: 3, zoneMode: 'balanced', avoidCrowd: true },
+      balanced: { sumMin: 750, sumMax: 870, oddMin: 8, oddMax: 12, bigMin: 8, bigMax: 12, spanMin: 58, spanMax: 79, maxConsec: 3, zoneMode: 'balanced', avoidCrowd: true },
+      wide: { sumMin: 600, sumMax: 1000, oddMin: 6, oddMax: 14, bigMin: 6, bigMax: 14, spanMin: 40, spanMax: 79, maxConsec: 6, zoneMode: 'any', avoidCrowd: false },
+      crowd_free: { sumMin: 700, sumMax: 930, oddMin: 7, oddMax: 13, bigMin: 7, bigMax: 13, spanMin: 55, spanMax: 79, maxConsec: 4, zoneMode: 'balanced', avoidCrowd: true },
+    },
+    pl3: {
+      recommended: { sumMin: 8, sumMax: 18, oddMin: 1, oddMax: 2, pattern: '组六', avoidCrowd: true },
+      lotto_mean: { sumMin: 12, sumMax: 16, oddMin: 1, oddMax: 2, pattern: '组六', avoidCrowd: true },
+      balanced: { sumMin: 10, sumMax: 17, oddMin: 1, oddMax: 2, pattern: '组六', avoidCrowd: true },
+      wide: { sumMin: 6, sumMax: 22, oddMin: 0, oddMax: 3, pattern: 'any', avoidCrowd: false },
+      crowd_free: { sumMin: 8, sumMax: 18, oddMin: 1, oddMax: 2, pattern: '组六', avoidCrowd: true },
+    },
+  };
+  return { ...(P[G.key][presetId] || P[G.key].recommended) };
+}
+
+/* ---------- 打分 ---------- */
+function analyze(st, G) {
+  const n = S.STATS.n;
+  const pct = (k, v) => (S.STATS[k][v] || 0) / n;
+  const sumPct = nearSumPct(st.sum, G);
+  const dims = [
+    ['和值密度', sumPct, st.sum],
+    ['奇偶结构', clamp(pct('odd', st.odd) / maxPct('odd'), 0, 1), `${st.odd}:${st.nums.length - st.odd}`],
+    ['大小结构', clamp(pct('big', st.big) / maxPct('big'), 0, 1), `${st.big}:${st.nums.length - st.big}`],
+    ['跨度', clamp(pct('span', st.span) * 6 + 0.3, 0, 1), st.span],
+    ['三区分布', zoneScore(st, G), st.zone.join('-')],
+    ['AC 值', acScore(st), st.ac],
+  ];
+  if (G.key === 'pl3') {
+    dims.length = 0;
+    dims.push(['和值密度', sumPct, st.sum], ['奇偶结构', clamp(pct('odd', st.odd) / maxPct('odd'), 0, 1), `${st.odd}:${3 - st.odd}`],
+      ['号码形态', pct('pattern', st.pattern) / 0.708, st.pattern], ['跨度', clamp((st.span + 1) / 5, 0, 1), st.span]);
+  }
+  const fit = dims.map(d => clamp(d[1], 0.02, 1)).reduce((a, b) => a * b, 1) ** (1 / dims.length);
+
+  let shareRisk = 0; const shareNotes = [];
+  if (st.birthdayOnly && G.main.max >= 33) { shareRisk += 0.3; shareNotes.push('号码全部在 1-31，属于生日号，可能与他人重号'); }
+  /* 生日号只做提示、不重罚：大乐透 35 选 5 里「5 个全在 1-31」历史占比 54%，
+     属于自然分布而非异常特征，过度惩罚会把真实开奖的常见形态全判为"差"。 */
+  if (st.tailRepeat >= 2) { shareRisk += 0.06; shareNotes.push(`同尾号 ${st.tailRepeat} 组，属于常见手选套路`); }
+  if (G.key === 'pl3') {
+    const s = st.nums.join('');
+    if (st.pattern === '豹子') { shareRisk += 0.35; shareNotes.push('豹子号（三位相同）被大量彩民追捧，中奖必平分'); }
+    if (/012|123|234|345|456|567|678|789|987|876|765|654|543|432|321|210/.test(s)) { shareRisk += 0.28; shareNotes.push('顺子号，是被大量人选的"幸运号"'); }
+    if (st.tailRepeat >= 1) { shareRisk += 0.1; shareNotes.push('含重复数字'); }
+  } else if (st.maxRun >= 3) { shareRisk += 0.06; shareNotes.push('含 3 连号及以上，属于顺子型大众号'); }
+  if (G.main.pick >= 5 && st.zone.some(z => z === 0) && st.nums.length >= 6) { shareRisk += 0.08; shareNotes.push('有分区空缺，结构偏冷门'); }
+  shareRisk = clamp(shareRisk, 0, 1);
+
+  /* 分数 = 结构贴合 65% + 平分风险 30% + 固定 5。
+     去掉原「稀有度 = 1-fit*0.75」项：它是 fit 的反向线性项，等价于把贴合权重重设为 0.475，
+     还会把「结构越标准分越高」放大成生成器扎堆高分（贴合 85-90 却零命中）。 */
+  const raw = fit * 0.65 + (1 - shareRisk) * 0.30 + 0.05;
+  const score = Math.round(clamp(raw, 0, 1) * 100);
+
+  let verdict, vclass;
+  if (fit >= 0.7 && shareRisk <= 0.2) { verdict = '建议保留'; vclass = 'v-keep'; }
+  else if (fit >= 0.5) { verdict = '可微调'; vclass = 'v-adjust'; }
+  else { verdict = '建议重生成'; vclass = 'v-redo'; }
+
+  const notes = [];
+  if (sumPct >= 0.6) notes.push({ t: `和值 ${st.sum} 落在历史密集区间`, c: 'good' });
+  else if (sumPct <= 0.2) notes.push({ t: `和值 ${st.sum} 偏极端，历史占比低`, c: 'bad' });
+  else notes.push({ t: `和值 ${st.sum} 处于中段` });
+  const oddTop = topVal('odd');
+  if (st.odd === oddTop) notes.push({ t: `奇偶 ${st.odd}:${st.nums.length - st.odd}，是历史最常见结构`, c: 'good' });
+  else notes.push({ t: `奇偶 ${st.odd}:${st.nums.length - st.odd}，历史占比 ${(pct('odd', st.odd) * 100).toFixed(1)}%` });
+  notes.push({ t: `三区分布 ${st.zone.join('-')}，历史占比 ${(pct('zone', st.zone.join('-')) * 100).toFixed(2)}%` });
+  notes.push({ t: `跨度 ${st.span} · AC 值 ${st.ac}（离散度）` });
+  if (st.maxRun <= 2) notes.push({ t: '连号控制在 2 以内', c: 'good' });
+  if (!shareNotes.length) notes.push({ t: '未检出大众手选特征，平分风险低', c: 'good' });
+  else shareNotes.forEach(x => notes.push({ t: x, c: 'bad' }));
+
+  return { st, score, fit, shareRisk, verdict, vclass, notes, dims };
+}
+
+/* 三区分布：与历史最常见分布比较，完全一致=1，差 1 个位次=0.8，差 2 个=0.6... */
+function zoneScore(st, G) {
+  const key = st.zone.join('-');
+  if (S.STATS.zone[key]) return clamp(0.55 + (S.STATS.zone[key] / S.STATS.n) * 3, 0, 1);
+  const top = Object.entries(S.STATS.zone).sort((a, b) => b[1] - a[1])[0][0].split('-').map(Number);
+  const diff = st.zone.reduce((s, v, i) => s + Math.abs(v - top[i]), 0);
+  return clamp(1 - diff * 0.18, 0.1, 1);
+}
+/* AC 值：落在历史主流区间（占比前 60% 的值）得高分 */
+function acScore(st) {
+  const entries = Object.entries(S.STATS.ac).sort((a, b) => b[1] - a[1]);
+  const total = entries.reduce((s, [, v]) => s + v, 0);
+  let acc = 0; const good = new Set();
+  for (const [k, v] of entries) { good.add(Number(k)); acc += v; if (acc / total >= 0.6) break; }
+  return good.has(st.ac) ? 1 : 0.45;
+}
+
+function maxPct(k) { return Math.max(...Object.values(S.STATS[k])) / S.STATS.n; }
+function topVal(k) { const e = Object.entries(S.STATS[k]).sort((a, b) => b[1] - a[1])[0]; return Number(e[0]); }
+function nearSumPct(sum, G) {
+  const d = S.STATS.sum, n = S.STATS.n;
+  const mean = Object.entries(d).reduce((s, [k, v]) => s + Number(k) * v, 0) / n;
+  let sd = 0; Object.entries(d).forEach(([k, v]) => sd += (Number(k) - mean) ** 2 * v); sd = Math.sqrt(sd / n);
+  const z = Math.abs(sum - mean) / (sd || 1);
+  return clamp(1 - z / 2.2, 0.05, 1);
+}
+
+/* ---------- 生成 ---------- */
+function pickNumbers(opts) {
+  const G = S.G, out = [], seen = new Set();
+  const all = Array.from({ length: G.main.max }, (_, i) => i + 1);
+  const extraAll = G.extra ? Array.from({ length: G.extra.max }, (_, i) => i + 1) : [];
+  let tries = 0, limit = 12000;
+  const w = all.map(v => 1);
+
+  while (out.length < opts.count && tries < limit) {
+    tries++;
+    let nums;
+    if (G.key === 'pl3') {
+      nums = [0, 1, 2].map(() => 1 + Math.floor(Math.random() * 9));
+    } else if (G.key === 'kl8') {
+      // 快乐8：四区各抽 5 个，保证分区均衡（历史最常见的 5-5-5-5）
+      nums = [];
+      for (let z = 0; z < 4; z++) {
+        const lo = z * 20 + 1, hi = lo + 19;
+        const pool = all.filter(v => v >= lo && v <= hi);
+        const k = z < 3 ? 5 : G.main.pick - nums.length;
+        nums.push(...weightedSample(pool, pool.map(v => w[v - 1]), k));
+      }
+      nums = uniqSorted(nums);
+      if (nums.length < G.main.pick) continue;
+    } else {
+      nums = uniqSorted(weightedSample(all, w, G.main.pick));
+      if (nums.length < G.main.pick) continue;
+    }
+    const st = structureOf(nums, G);
+    if (!valid(st, opts, G)) continue;
+
+    let extra = [];
+    if (G.extra) {
+      extra = uniqSorted(weightedSample(extraAll, null, G.extra.pick));
+      if (extra.length < G.extra.pick) continue;
+      /* 后区以前只做「裸随机」，跨度/和值/奇偶都没约束。大乐透后区中 1 个就有九等奖，
+         这里按真实分布给后区加一层结构门槛（跨度真实高频 1-9 期占 88%，和值 7-19 占 80%）。 */
+      if (!extraValid(extra, opts, G)) continue;
+    }
+    const key = nums.join(',') + '|' + extra.join(',');
+    if (seen.has(key)) continue;
+    const a = analyze(st, G);
+    if (a.fit < (opts.fitFloor || 0.55)) continue;
+    seen.add(key);
+    out.push({ ...a, extra });
+  }
+  out.sort((a, b) => b.score - a.score);
+  return { out, tries };
+}
+
+/* 后区结构校验：跨度 / 和值 / 奇偶，全部按真实开奖分布设定 */
+function extraValid(extra, o, G) {
+  if (!G.extra || !extra.length) return true;
+  if (extra.length < 2) return true;
+  const s = extra.reduce((a, b) => a + b, 0);
+  const span = extra[extra.length - 1] - extra[0];
+  const odd = extra.filter(v => v % 2).length;
+  if (o.backSpanMin != null && (span < o.backSpanMin || span > o.backSpanMax)) return false;
+  if (o.backSumMin != null && (s < o.backSumMin || s > o.backSumMax)) return false;
+  if (o.backOddMin != null && (odd < o.backOddMin || odd > o.backOddMax)) return false;
+  return true;
+}
+
+function valid(st, o, G) {
+  const n = st.nums.length;
+  if (st.sum < o.sumMin || st.sum > o.sumMax) return false;
+  if (st.odd < o.oddMin || st.odd > o.oddMax) return false;
+  if (G.key === 'pl3') {
+    if (o.pattern !== 'any' && st.pattern !== o.pattern) return false;
+  } else {
+    if (st.big < o.bigMin || st.big > o.bigMax) return false;
+    if (G.key !== 'kl8') {
+      if (st.span < o.spanMin || st.span > o.spanMax) return false;
+      if (st.maxRun > o.maxConsec) return false;
+    }
+    if (o.zoneMode === 'balanced' && st.zone.some(z => z === 0)) return false;
+    // 快乐8 单期开 20 个号，同尾必然大量重复，不做同尾判定
+    if (G.key !== 'kl8') {
+      /* 生日号默认不再硬剔除（大乐透 54% 真实开奖都是"生日号"，剔了等于剔掉主流形态），
+         只在预设显式开启 avoidBirthday 时才过滤；同尾门槛放宽到 3 组。 */
+      if (o.avoidBirthday && st.birthdayOnly && G.main.max >= 33) return false;
+      if (o.avoidCrowd && st.tailRepeat >= 3) return false;
+    }
+  }
+  return true;
+}
+
+</script>
+<script>
+/* ===== 界面交互 v2（多游戏） ===== */
+const GKEY = (new URLSearchParams(location.search)).get('game') || 'ssq';
+let CUR = null;
+
+const fmt = (v, d = 1) => Number(v).toFixed(d);
+const ballEl = (n, cls) => `<span class="ball ${cls}">${pad(n)}</span>`;
+
+function toast(msg) {
+  const t = $('#toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1900);
+}
+
+/* ---------- 启动 ---------- */
+async function boot() {
+  CUR = GAMES[window.__ssqGame || new URLSearchParams(location.search).get('game') || GKEY] || GAMES.ssq;
+  document.title = `${CUR.name}选号辅助器 · 小微`;
+  $('#gName').textContent = CUR.name;
+  $('#gRules').textContent = CUR.rules;
+  $('#gProb').textContent = CUR.jackpot;
+  renderGameNav();
+
+  renderPresets();
+  buildParamPanel();
+  applyPreset(CUR.defaultPreset);
+  renderParamSummary();
+  bindParamEvents();
+  bindGameNav();
+
+  const { data, stats } = await loadGame(CUR.key);
+  $('#sN').textContent = data.length.toLocaleString();
+  $('#sLatest').textContent = data.at(-1).code;
+  $('#sDate').textContent = data.at(-1).date;
+  $('#sFirst').textContent = data[0].code;
+  renderFreq(); renderOmit(); renderRecent();
+}
+
+function renderGameNav() {
+  const nav = $('#gameNav');
+  if (!nav) return;
+  nav.innerHTML = Object.values(GAMES).map(g =>
+    `<button type="button" class="gnav ${g.key === CUR.key ? 'on' : ''}" data-game="${g.key}">${g.name}</button>`).join('');
+}
+
+/* 游戏切换：纯 JS，不依赖页面跳转 */
+function switchGame(key) {
+  if (!GAMES[key] || key === CUR.key) return;
+  try {
+    const base = String(location.href).split('?')[0];
+    history.pushState({ game: key }, '', base + '?game=' + key);
+  } catch (e) { /* 忽略 */ }
+  window.__ssqGame = key;
+  S.kept = []; S.keptN = 0; S.selected.clear(); S.lastGen = [];
+  const r = $('#result'); if (r) r.innerHTML = '<div class="empty"><span class="big">◦</span>选一个推荐配置，点「生成号码」开始</div>';
+  if (typeof globalThis.__ssqBoot === 'function') globalThis.__ssqBoot(); else if (typeof boot === 'function') boot();
+}
+
+function bindGameNav() {
+  if (window.__ssqNavBound) return;
+  window.__ssqNavBound = true;
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.gnav') : null;
+    if (!b || !b.dataset.game) return;
+    e.preventDefault();
+    switchGame(b.dataset.game);
+  });
+}
+
+function renderPresets() {
+  $('#presets').innerHTML = CUR.presets.map(p => `
+    <label class="preset" data-id="${p.id}">
+      <input type="radio" name="preset" value="${p.id}">
+      <div class="pbody">
+        <div class="pt">${p.name}</div>
+        <div class="pd">${p.desc}</div>
+      </div>
+    </label>`).join('');
+  if (!window.__ssqPresetBound) {
+    window.__ssqPresetBound = true;
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('#presets .preset') : null;
+      if (!el || !el.dataset.id) return;
+      e.preventDefault();
+      applyPreset(el.dataset.id);
+    });
+  }
+}
+
+function applyPreset(id) {
+  CUR._preset = id;
+  const p = presetParams(id, CUR);
+  $$('#presets .preset').forEach(el => {
+    const on = el.dataset.id === id;
+    el.classList.toggle('on', on);
+    const r = el.querySelector('input'); if (r) r.checked = on;
+  });
+  syncInputs(p);
+  window.__ssqManual = false;
+  renderParamSummary();
+  toast(`已应用：${(CUR.presets.find(x => x.id === id) || {}).name || id}`);
+}
+
+/* 当前参数摘要（顶部，可点击展开编辑） */
+function paramSnapshot() {
+  const v = id => { const el = $('#' + id); return el ? el.value : ''; };
+  if (CUR.key === 'pl3') {
+    return [
+      ['和值', `${v('sumMin')} ~ ${v('sumMax')}`],
+      ['奇数', `${v('oddMin')} ~ ${v('oddMax')}`],
+      ['形态', (($('#pattern') || {}).selectedOptions || [{ text: '不限' }])[0].text],
+    ];
+  }
+  const arr = [
+    ['和值', `${v('sumMin')} ~ ${v('sumMax')}`],
+    ['奇数', `${v('oddMin')} ~ ${v('oddMax')}`],
+    ['大号', `${v('bigMin')} ~ ${v('bigMax')}`],
+    ['跨度', `${v('spanMin')} ~ ${v('spanMax')}`],
+    ['连号', `≤ ${v('consec')}`],
+  ];
+  if (CUR.key === 'kl8') return arr.filter(x => x[0] !== '跨度' && x[0] !== '连号');
+  return arr;
+}
+
+function renderParamSummary() {
+  const box = $('#paramSummary');
+  if (!box) return;
+  const manual = !!window.__ssqManual;
+  const name = ((CUR.presets || []).find(x => x.id === CUR._preset) || {}).name || '自定义';
+  const tag = $('#paramState');
+  if (tag) {
+    tag.innerHTML = manual ? `已手动微调 <span class="manual-tag">手动</span>` : `来自「${name}」`;
+  }
+  box.innerHTML = paramSnapshot().map(([k, val]) =>
+    `<div class="psum-item"><span>${k}</span><b>${val}</b></div>`).join('') +
+    `<div class="psum-item"><span>组数</span><b>${$('#count') ? $('#count').value : 10}</b></div>`;
+}
+
+/* 参数被改动 → 标记为手动 */
+function bindParamEvents() {
+  const mark = () => { window.__ssqManual = true; renderParamSummary(); };
+  ['sumMin','sumMax','oddMin','oddMax','bigMin','bigMax','spanMin','spanMax','consec','zoneMode','pattern','count','fitFloor']
+    .forEach(id => {
+      const el = $('#' + id);
+      if (!el || el.__marked) return;
+      el.__marked = true;
+      el.addEventListener('input', mark);
+      el.addEventListener('change', mark);
+    });
+}
+
+/* 参数面板根据游戏动态生成 */
+function buildParamPanel() {
+  const P = { ssq: true, dlt: true, qlc: true, kl8: true, pl3: false }[CUR.key];
+  $('#paramDynamic').innerHTML = P ? `
+    <div class="field">
+      <div class="lab"><span>和值区间（${CUR.main.label}）</span><b><span id="vSum"></span></b></div>
+      <div class="duo"><input type="number" id="sumMin"><input type="number" id="sumMax"></div>
+    </div>
+    <div class="field">
+      <div class="lab"><span>奇数个数</span><b><span id="vOdd"></span></b></div>
+      <div class="duo"><input type="number" id="oddMin"><input type="number" id="oddMax"></div>
+    </div>
+    <div class="field">
+      <div class="lab"><span>大号个数</span><b><span id="vBig"></span></b></div>
+      <div class="duo"><input type="number" id="bigMin"><input type="number" id="bigMax"></div>
+    </div>
+    <div class="field">
+      <div class="lab"><span>跨度区间</span><b><span id="vSpan"></span></b></div>
+      <div class="duo"><input type="number" id="spanMin"><input type="number" id="spanMax"></div>
+    </div>
+    <div class="field">
+      <div class="lab"><span>最大连号 ≤</span><b><span id="vConsec"></span></b></div>
+      <input type="range" id="consec" min="1" max="8" step="1">
+    </div>
+    <div class="field">
+      <div class="lab"><span>三区约束</span></div>
+      <select id="zoneMode">
+        <option value="any">不限</option>
+        <option value="balanced">每区至少 1 个</option>
+      </select>
+    </div>` : `
+    <div class="field">
+      <div class="lab"><span>和值区间</span><b><span id="vSum"></span></b></div>
+      <div class="duo"><input type="number" id="sumMin"><input type="number" id="sumMax"></div>
+    </div>
+    <div class="field">
+      <div class="lab"><span>奇数个数</span><b><span id="vOdd"></span></b></div>
+      <div class="duo"><input type="number" id="oddMin"><input type="number" id="oddMax"></div>
+    </div>
+    <div class="field">
+      <div class="lab"><span>号码形态</span></div>
+      <select id="pattern">
+        <option value="any">不限</option><option value="组六">组六（三个不同）</option>
+        <option value="组三">组三（两个相同）</option><option value="豹子">豹子</option>
+      </select>
+    </div>`;
+
+  const ids = ['sumMin', 'sumMax', 'oddMin', 'oddMax', 'bigMin', 'bigMax', 'spanMin', 'spanMax', 'consec'];
+  ids.forEach(id => { const el = $('#' + id); if (el) el.oninput = syncLabels; });
+  ['zoneMode', 'pattern'].forEach(id => { const el = $('#' + id); if (el) el.onchange = syncLabels; });
+}
+
+function syncInputs(p) {
+  const set = (id, v) => { const el = $('#' + id); if (el && v != null) el.value = v; };
+  set('sumMin', p.sumMin); set('sumMax', p.sumMax);
+  set('oddMin', p.oddMin); set('oddMax', p.oddMax);
+  set('bigMin', p.bigMin); set('bigMax', p.bigMax);
+  set('spanMin', p.spanMin); set('spanMax', p.spanMax);
+  set('consec', p.maxConsec);
+  const z = $('#zoneMode'); if (z && p.zoneMode) z.value = p.zoneMode;
+  const pt = $('#pattern'); if (pt && p.pattern) pt.value = p.pattern;
+  syncLabels();
+}
+
+function syncLabels() {
+  const v = id => { const el = $('#' + id); return el ? el.value : ''; };
+  const out = (k, s) => { const el = $('#' + k); if (el) el.textContent = s; };
+  out('vSum', `${v('sumMin')} ~ ${v('sumMax')}`);
+  out('vOdd', `${v('oddMin')} ~ ${v('oddMax')}`);
+  out('vBig', `${v('bigMin')} ~ ${v('bigMax')}`);
+  out('vSpan', `${v('spanMin')} ~ ${v('spanMax')}`);
+  out('vConsec', v('consec'));
+  out('vCount', $('#count') ? $('#count').value : '');
+  $('#count') && ($('#vCount').textContent = $('#count').value);
+}
+
+function readOpts() {
+  const num = id => {
+    const el = $('#' + id);
+    if (!el) return undefined;
+    const v = parseFloat(el.value);
+    return isFinite(v) ? v : undefined;
+  };
+  const p = presetParams(CUR._preset, CUR);
+  return {
+    sumMin: num('sumMin') ?? p.sumMin, sumMax: num('sumMax') ?? p.sumMax,
+    oddMin: num('oddMin') ?? p.oddMin, oddMax: num('oddMax') ?? p.oddMax,
+    bigMin: num('bigMin') ?? p.bigMin, bigMax: num('bigMax') ?? p.bigMax,
+    spanMin: num('spanMin') ?? p.spanMin, spanMax: num('spanMax') ?? p.spanMax,
+    maxConsec: num('consec') ?? p.maxConsec ?? 3,
+    zoneMode: $('#zoneMode') ? $('#zoneMode').value : 'any',
+    pattern: $('#pattern') ? $('#pattern').value : 'any',
+    avoidCrowd: $('#avoidCrowd') ? $('#avoidCrowd').checked : true,
+    backSpanMin: p.backSpanMin, backSpanMax: p.backSpanMax,
+    backSumMin: p.backSumMin, backSumMax: p.backSumMax,
+    backOddMin: p.backOddMin, backOddMax: p.backOddMax,
+    fitFloor: ($('#fitFloor') ? +$('#fitFloor').value : 75) / 100,
+    count: (function () { const v = parseInt($('#count') ? $('#count').value : 10, 10); return v > 0 ? v : 10; })(),
+  };
+}
+
+/* ---------- 生成 ---------- */
+function doGenerate() {
+  const opts = readOpts();
+  const btn = $('#gen');
+  const kept = S.kept.slice();
+  const need = Math.max(0, opts.count - kept.length);
+  btn.disabled = true; btn.textContent = '分析中…';
+  setTimeout(() => {
+    const { out, tries } = need > 0 ? pickNumbers({ ...opts, count: need }) : { out: [], tries: 0 };
+    const keptKeys = new Set(kept.map(k => k.st.nums.join(',') + '|' + (k.extra || []).join(',')));
+    const fresh = out.filter(a => !keptKeys.has(a.st.nums.join(',') + '|' + (a.extra || []).join(',')));
+    S.lastGen = kept.concat(fresh).slice(0, opts.count);
+    S.selected.clear(); S.lastGen.forEach((_, i) => S.selected.add(i));
+    S.keptN = kept.length;
+    renderTickets(S.lastGen, tries, kept.length);
+    btn.disabled = false; btn.textContent = '生成号码';
+    toast(kept.length ? `保留 ${kept.length} 组，补充 ${fresh.length} 组` : `已生成 ${S.lastGen.length} 组`);
+  }, 30);
+}
+
+function scoreClass(s) { return s >= 72 ? 's-hi' : s >= 55 ? 's-mid' : 's-low'; }
+
+function renderTickets(list, tries, keptN = 0) {
+  if (!list.length) {
+    $('#result').innerHTML = `<div class="empty"><span class="big">◦</span>约束太严格，一组都没凑出来<br><span style="font-size:12px">换一个推荐配置，或放宽参数</span></div>`;
+    return;
+  }
+  $('#result').innerHTML = list.map((a, i) => {
+    const st = a.st, isKept = i < keptN;
+    const balls = st.nums.map(v => ballEl(v, CUR.main.cls)).join('') +
+      (a.extra && a.extra.length ? `<span class="sep">|</span>` + a.extra.map(v => ballEl(v, CUR.extra.cls)).join('') : '');
+    return `<div class="ticket sel${isKept ? ' locked' : ''}" data-i="${i}" style="animation-delay:${i * 18}ms">
+      ${isKept ? '<span class="badge-keep">已保留</span>' : ''}
+      <div class="pick"></div>
+      <span class="idx">${i + 1}</span>
+      <div class="balls">${balls}</div>
+      <div class="meta">
+        <span class="score ${scoreClass(a.score)}">贴合 ${a.score}</span>
+        <button class="view-btn" data-view="${i}">查看分析</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  $$('#result .ticket').forEach(el => {
+    el.onclick = e => {
+      if (e.target.closest('.view-btn')) return;
+      const i = +el.dataset.i;
+      if (S.selected.has(i)) { S.selected.delete(i); el.classList.remove('sel'); }
+      else { S.selected.add(i); el.classList.add('sel'); }
+      updateSelHint();
+    };
+  });
+  $$('#result .view-btn').forEach(b => {
+    b.onclick = e => { e.stopPropagation(); openSingle(+b.dataset.view); };
+  });
+
+  $('#result').insertAdjacentHTML('beforeend', `<div class="footnote"></div>`);
+  setFootnote(`共 ${list.length} 组${keptN ? ` · 其中 ${keptN} 组为已保留` : ''} · 尝试 ${tries} 次`);
+}
+
+function setFootnote(base) {
+  const fn = $('#result .footnote');
+  if (fn) { fn.dataset.base = base; fn.innerHTML = `${base} · 已勾选 ${S.selected.size}/${S.lastGen.length} 组`; }
+}
+function updateSelHint() {
+  const fn = $('#result .footnote');
+  if (!fn) return;
+  fn.innerHTML = `${fn.dataset.base || ''} · 已勾选 ${S.selected.size}/${S.lastGen.length} 组`;
+}
+
+
+/* =========================================================
+   粘贴号码分析：解析 → 体检 → 给出调整建议 → 输出优化后号码
+   ========================================================= */
+
+/* 把用户粘贴的文本解析成若干组号码 */
+function parsePasted(text) {
+  const G = CUR, out = [], seen = new Set();
+  const lines = String(text || '').replace(/\r/g, '\n').split('\n');
+
+  for (const raw of lines) {
+    let line = (raw || '').trim();
+    if (!line) continue;
+    // 去掉行首序号 / 期号前缀：只处理「独立序号段」，避免把开头的号码一起吃掉
+    // 例："1. 3 8 15 ..." → "3 8 15 ..."；"第3组 3 8 ..." → "3 8 ..."；"3 8 15 ..." 保持不变
+    line = line.replace(/^(?:第\s*[0-9一二三四五六七八九十]+\s*[组注]?)\s*[:：\-]?\s*/, '');
+    line = line.replace(/^[0-9]+\s*[\.、)）]\s+/, '');
+    line = line.replace(/^(红球|前区|号码|开奖|我的|本期)[:：\s]*/, '');
+    // 统一分隔符
+    line = line.replace(/[\[\]【】()（）]/g, ' ')
+               .replace(/[，,、;；\/|+]+/g, ' ')
+               .trim();
+    if (!line) continue;
+
+    const nums = (line.match(/\d+/g) || []).map(Number);
+    if (!nums.length) continue;
+    const key = nums.join(',');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(nums);
+  }
+  return out;
+}
+
+/* 把一组数字按游戏规则拆成「主号 + 附加号」，容忍直接粘整组 */
+function splitGroup(nums) {
+  const G = CUR;
+  if (G.key === 'pl3') return { main: nums.slice(0, 3), extra: nums.slice(3) };
+
+  const mp = G.main.pick;
+  const ep = G.extra ? G.extra.pick : 0;
+  const total = mp + ep;
+
+  if (nums.length === total) {
+    return { main: nums.slice(0, mp), extra: nums.slice(mp) };
+  }
+  // 长度不对，交给 diagnose 报错
+  return { main: nums, extra: [] };
+}
+
+/* 单组体检：结构 + 与历史分布差距 + 逐项问题 */
+function diagnose(nums) {
+  const G = CUR;
+  const pick = G.main.pick;
+
+  if (G.key === 'pl3') {
+    if (nums.length !== 3 || nums.some(v => v < 0 || v > 9)) {
+      return { error: '排列3 需要 3 个 0-9 的数字，例如：3 5 8' };
+    }
+    const st = structureOf(nums, G);
+    const a = analyze(st, G);
+    return { st, a, ok: true, main: nums, extra: [] };
+  }
+
+  const sp = splitGroup(nums);
+  const mainAll = sp.main.filter(v => v >= 1 && v <= G.main.max);
+  const extraAll = sp.extra.filter(v => v >= 1 && v <= (G.extra ? G.extra.max : 0));
+
+  const uniq = [...new Set(mainAll)];
+  if (uniq.length !== mainAll.length) return { error: `${G.main.label}有重复号码` };
+  if (uniq.length !== pick) return { error: `${G.main.label}需要 ${pick} 个不重复号码（1-${G.main.max}），现在有 ${uniq.length} 个` };
+  if (G.extra) {
+    const eu = [...new Set(extraAll)];
+    if (eu.length !== G.extra.pick) return { error: `${G.extra.label}需要 ${G.extra.pick} 个不重复号码（1-${G.extra.max}），现在有 ${eu.length} 个` };
+  }
+  const main = uniq.slice().sort((x, y) => x - y);
+  const extra = extraAll.slice().sort((x, y) => x - y);
+  const st = structureOf(main, G);
+  const a = analyze(st, G);
+  return { st, a, ok: true, main, extra };
+}
+
+/* 生成「这一组该怎么调」的具体建议 */
+function adjustAdvice(d) {
+  const G = CUR, st = d.st, p = presetParams('recommended', G);
+  const n = S.STATS.n;
+  const pct = (k, v) => {
+    const bucket = S.STATS[k];
+    if (!bucket) return 0;
+    return ((bucket[v] || 0) / n) * 100;
+  };
+  const adv = [];
+
+  if (G.key === 'pl3') {
+    if (st.sum < p.sumMin) adv.push({ k: '和值', v: `和值 ${st.sum} 偏低（历史主流 ${p.sumMin}-${p.sumMax}），可把某位调大 1-2` });
+    else if (st.sum > p.sumMax) adv.push({ k: '和值', v: `和值 ${st.sum} 偏高（历史主流 ${p.sumMin}-${p.sumMax}），可把某位调小 1-2` });
+    if (st.pattern === '豹子') adv.push({ k: '形态', v: '豹子号（三位相同）历史仅 0.87%，且被大量彩民追捧，建议改成组六' });
+    else if (st.pattern === '组三') adv.push({ k: '形态', v: '组三（两位相同）历史 28.3%，若想贴合主流可改为组六（三位不同）' });
+    if (st.span <= 1 && st.pattern !== '豹子') adv.push({ k: '跨度', v: `跨度只有 ${st.span}，号码过于集中` });
+    return adv;
+  }
+
+  if (st.sum < p.sumMin) adv.push({ k: '和值', v: `和值 ${st.sum} 低于主流区间 ${p.sumMin}-${p.sumMax}，整体偏小，可把 1-2 个号码换成大号` });
+  else if (st.sum > p.sumMax) adv.push({ k: '和值', v: `和值 ${st.sum} 高于主流区间 ${p.sumMin}-${p.sumMax}，整体偏大，可把 1-2 个号码换成小号` });
+
+  if (st.odd < p.oddMin || st.odd > p.oddMax) {
+    adv.push({ k: '奇偶', v: `当前奇偶 ${st.odd}:${st.nums.length - st.odd}，主流是 ${p.oddMin}-${p.oddMax} 个奇数，建议调整奇偶配比` });
+  }
+  if (G.key !== 'kl8') {
+    if (st.big < p.bigMin || st.big > p.bigMax) {
+      adv.push({ k: '大小', v: `当前大小 ${st.big}:${st.nums.length - st.big}（大号 ≥${Math.ceil(G.main.max / 2)}），主流是 ${p.bigMin}-${p.bigMax} 个大号` });
+    }
+    if (st.span < p.spanMin || st.span > p.spanMax) {
+      adv.push({ k: '跨度', v: `跨度 ${st.span}，历史主流 ${p.spanMin}-${p.spanMax}，号码分布偏${st.span < p.spanMin ? '集中' : '分散'}` });
+    }
+    if (st.maxRun > p.maxConsec) {
+      adv.push({ k: '连号', v: `有 ${st.maxRun} 连号，历史占比仅 ${pct('consec', st.maxRun).toFixed(1)}%，建议拆开其中 1 个` });
+    }
+  }
+  if (st.zone.some(z => z === 0) && G.main.pick >= 5) {
+    adv.push({ k: '分区', v: `三区分布 ${st.zone.join('-')}，有分区空缺，历史占比仅 ${pct('zone', st.zone.join('-')).toFixed(2)}%` });
+  }
+  if (st.tailRepeat >= 2) {
+    adv.push({ k: '同尾', v: `有 ${st.tailRepeat} 组同尾号（如 3/13/23），是常见手选套路，容易被别人同样选中` });
+  }
+  if (st.birthdayOnly && G.main.max >= 33) {
+    adv.push({ k: '生日号', v: '全部号码在 1-31，属于典型生日号，中奖大概率与多人平分' });
+  }
+  if (G.extra) {
+    const bs = d.extra.length > 1 ? d.extra[d.extra.length - 1] - d.extra[0] : 0;
+    if (p.backSpanMin != null && (bs < p.backSpanMin || bs > p.backSpanMax)) {
+      adv.push({ k: G.extra.label, v: `跨度 ${bs}，历史主流 ${p.backSpanMin}-${p.backSpanMax}，建议换一个${G.extra.label}` });
+    }
+  }
+  if (!adv.length) adv.push({ k: '结构', v: '结构各项都在历史主流区间内，无需大改，可只做小幅替换' });
+  return adv;
+}
+
+/* 优化：在保留大部分原号码的前提下，逐位替换直到通过约束 */
+function optimizeGroup(d, opts) {
+  const G = CUR;
+  if (G.key === 'pl3') {
+    // 排列3：逐位微调，找到贴合分更高且满足推荐的组合
+    let best = { nums: d.main.slice(), a: analyze(structureOf(d.main, G), G) };
+    for (let pass = 0; pass < 3; pass++) {
+      for (let pos = 0; pos < 3; pos++) {
+        for (let v = 0; v <= 9; v++) {
+          if (v === best.nums[pos]) continue;
+          const t = best.nums.slice(); t[pos] = v;
+          const st = structureOf(t, G);
+          if (!valid(st, { ...opts, zoneMode: 'any' }, G)) continue;
+          const a = analyze(st, G);
+          if (a.score > best.a.score || (a.score === best.a.score && a.fit > best.a.fit)) best = { nums: t, a };
+        }
+      }
+    }
+    return best;
+  }
+
+  const all = Array.from({ length: G.main.max }, (_, i) => i + 1);
+  const extraAll = G.extra ? Array.from({ length: G.extra.max }, (_, i) => i + 1) : [];
+  let cur = d.main.slice();
+  let best = { nums: cur.slice(), extra: d.extra.slice(), a: analyze(structureOf(cur, G), G) };
+
+  const scoreOf = (nums, extra) => {
+    const st = structureOf(nums, G);
+    if (!valid(st, opts, G)) return null;
+    const a = analyze(st, G);
+    return { nums: nums.slice(), extra: extra.slice(), a };
+  };
+
+  // 贪心：先只换 1 个号，能提升就换；提到瓶颈后允许一次换 2 个，最多 8 轮
+  for (let round = 0; round < 8; round++) {
+    let bestStep = null;
+    // 保留优先：原号码最多改动 maxChange 个
+    const maxChange = best.a.score >= 50 ? 2 : 3;
+    const tryStep = (cand) => {
+      const keptCnt = cand.filter(v => d.main.includes(v)).length;
+      if (d.main.length - keptCnt > maxChange) return;
+      const r = scoreOf(cand, best.extra);
+      if (!r) return;
+      if (r.a.score > (bestStep ? bestStep.a.score : best.a.score) || (!bestStep && r.a.score > best.a.score)) {
+        bestStep = r;
+      }
+    };
+
+    // 1 号替换
+    for (let i = 0; i < cur.length; i++) {
+      for (const v of all) {
+        if (cur.includes(v)) continue;
+        const t = cur.slice(); t[i] = v; t.sort((x, y) => x - y);
+        tryStep(t);
+      }
+    }
+    // 2 号替换（只在 1 号提不动时启用，控制计算量）
+    if (!bestStep) {
+      for (let i = 0; i < cur.length; i++) {
+        for (let j = i + 1; j < cur.length; j++) {
+          for (const v1 of all) {
+            if (cur.includes(v1)) continue;
+            for (const v2 of all) {
+              if (v2 === v1 || cur.includes(v2)) continue;
+              const t = cur.slice(); t[i] = v1; t[j] = v2; t.sort((x, y) => x - y);
+              tryStep(t);
+            }
+          }
+        }
+      }
+    }
+
+    if (bestStep) { best = bestStep; cur = best.nums.slice(); continue; }
+
+    // 主号提不动了 → 试着调附加号
+    if (G.extra && best.extra.length) {
+      let better = null;
+      for (let i = 0; i < best.extra.length; i++) {
+        for (const v of extraAll) {
+          if (best.extra.includes(v)) continue;
+          const e = best.extra.slice(); e[i] = v; e.sort((x, y) => x - y);
+          if (opts.backSpanMin != null) {
+            const bs = e.length > 1 ? e[e.length - 1] - e[0] : 0;
+            if (bs < opts.backSpanMin || bs > opts.backSpanMax) continue;
+          }
+          const st = structureOf(best.nums, G);
+          const a = analyze(st, G);
+          if (!better || a.score > better.a.score) better = { nums: best.nums.slice(), extra: e, a };
+        }
+      }
+      if (better && better.a.score > best.a.score) { best = better; continue; }
+    }
+    break;
+  }
+  return best;
+}
+
+/* 渲染粘贴分析弹层 */
+function openPasteModal() {
+  $('#pmGame').textContent = CUR.name;
+  const ph = {
+    ssq: '3 8 15 22 27 31 + 09', dlt: '5 12 20 28 33 + 04 11',
+    qlc: '2 7 11 16 21 25 29 + 14', kl8: '3 8 12 15 19 24 28 33 37 41 46 50 55 58 63 67 71 75 78 80',
+    pl3: '3 5 8',
+  }[CUR.key] || '';
+  const hint = CUR.key === 'pl3'
+    ? '每行一组 3 个数字（空格 / 逗号分隔都行）'
+    : `每行一组：${CUR.main.label} ${CUR.main.pick} 个${CUR.extra ? ` + ${CUR.extra.label} ${CUR.extra.pick} 个` : ''}（空格、逗号、加号都行）`;
+
+  $('#pasteBody').innerHTML = `
+    <div class="paste-area">
+      <div class="pa-head">
+        <b>把你的号码粘贴进来</b>
+        <span>${hint}</span>
+      </div>
+      <textarea id="pmText" rows="7" placeholder="例如：\n${ph}"></textarea>
+      <div class="pa-tip">支持一次粘贴多组，每组一行。会自动识别空格 / 逗号 / 加号分隔。</div>
+    </div>
+    <div id="pmResult"></div>`;
+
+  const ta = $('#pmText');
+  ta.value = window.__pmLastText || '';
+  ta.focus();
+  window.__pmResult = null;
+  $('#pasteModal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  $('#pasteBody').scrollTop = 0;
+
+  if (ta.value.trim()) setTimeout(runPasteAnalyze, 60);
+}
+
+function closePasteModal() {
+  $('#pasteModal').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function runPasteAnalyze() {
+  const G = CUR;
+  const text = $('#pmText').value;
+  window.__pmLastText = text;
+  if (!text.trim()) { toast('先粘贴你的号码'); return; }
+
+  const rawGroups = parsePasted(text);
+  if (!rawGroups.length) { toast('没读到数字，检查一下格式'); return; }
+
+  const opts = { ...presetParams('recommended', G), zoneMode: 'any', avoidCrowd: false,
+                 pattern: 'any', fitFloor: 0, backSpanMin: null, backSpanMax: null };
+
+  const results = rawGroups.map((nums, idx) => {
+    const d = diagnose(nums);
+    if (d.error) return { idx, input: nums, error: d.error };
+    const adv = adjustAdvice(d);
+    const opt = optimizeGroup(d, opts);
+    const before = d.a, after = opt.a;
+    const beforeVals = d.main;
+    const afterVals = opt.nums;
+    const changed = afterVals.filter(v => !beforeVals.includes(v));
+    const removed = beforeVals.filter(v => !afterVals.includes(v));
+    const extraChanged = (opt.extra || []).filter(v => !(d.extra || []).includes(v));
+    return { idx, input: nums, d, adv, opt, before, after, changed, removed, extraChanged,
+             gain: after.score - before.score };
+  });
+
+  window.__pmResult = results;
+  renderPasteResult(results);
+}
+
+function scoreArrow(before, after) {
+  const g = after - before;
+  const cls = g > 0 ? 'up' : g < 0 ? 'down' : 'flat';
+  const sym = g > 0 ? '↑' : g < 0 ? '↓' : '→';
+  return `<span class="gain ${cls}">${sym}${Math.abs(g)}</span>`;
+}
+
+function renderPasteResult(results) {
+  const okList = results.filter(r => !r.error);
+  const errList = results.filter(r => r.error);
+  const avgBefore = okList.length ? Math.round(okList.reduce((s, r) => s + r.before.score, 0) / okList.length) : 0;
+  const avgAfter = okList.length ? Math.round(okList.reduce((s, r) => s + r.after.score, 0) / okList.length) : 0;
+
+  const sumCard = okList.length ? `
+    <div class="an-card pm-sum">
+      <div class="an-head"><span>体检结果 · ${okList.length} 组</span>
+        <span class="verdict ${avgAfter >= avgBefore ? 'v-keep' : 'v-adjust'}">${avgBefore} → ${avgAfter} 分</span></div>
+      <ul class="an-notes">
+        <li>评分衡量「结构是否常见 + 是否容易被别人同样选中」，<b>不改变中奖概率</b>，概率恒为 ${CUR.jackpot}</li>
+        <li>优化方式：保留你大部分号码，只替换少数与历史主流结构差距最大的号</li>
+      </ul>
+    </div>` : '';
+
+  const errCard = errList.length ? `
+    <div class="an-card">
+      <div class="an-head"><span>格式问题 · ${errList.length} 条</span></div>
+      <ul class="an-notes">${errList.map(r => `<li class="warn">第 ${r.idx + 1} 条「${r.input.join(' ')}」：${r.error}</li>`).join('')}</ul>
+    </div>` : '';
+
+  const cards = okList.map(r => {
+    const G = CUR, before = r.before, after = r.after;
+    const bBalls = r.d.main.map(v => ballEl(v, G.main.cls)).join('') +
+      (r.d.extra.length ? `<span class="sep">|</span>` + r.d.extra.map(v => ballEl(v, G.extra.cls)).join('') : '');
+    const aBalls = r.opt.nums.map(v => ballEl(v, G.main.cls)).join('') +
+      ((r.opt.extra || []).length ? `<span class="sep">|</span>` + r.opt.extra.map(v => ballEl(v, G.extra.cls)).join('') : '');
+
+    const chg = [];
+    if (r.removed.length) chg.push(`去掉 ${r.removed.join('、')}`);
+    if (r.changed.length) chg.push(`换成 ${r.changed.join('、')}`);
+    if (r.extraChanged.length) chg.push(`${G.extra.label}调整 ${r.extraChanged.join('、')}`);
+    const chgText = chg.length ? chg.join(' · ') : '无需改动，结构已经很贴合历史主流';
+
+    return `<div class="an-card pm-card">
+      <div class="an-head">
+        <span>第 ${r.idx + 1} 组</span>
+        <span class="verdict ${after.vclass}">${after.verdict} · ${before.score} → ${after.score} 分 ${scoreArrow(before.score, after.score)}</span>
+      </div>
+
+      <div class="pm-row">
+        <div class="pm-lab">你的号码<span>贴合 ${before.score}</span></div>
+        <div class="balls sm">${bBalls}</div>
+      </div>
+      <div class="pm-row opt">
+        <div class="pm-lab">优化后<span>贴合 ${after.score}</span></div>
+        <div class="balls sm">${aBalls}</div>
+      </div>
+      <div class="pm-chg"><b>改动：</b>${chgText}</div>
+
+      <div class="metrics">
+        ${after.dims.map((dd, k) => {
+          const bd = before.dims[k];
+          const bv = clamp(bd[1], 0, 1) * 100, av = clamp(dd[1], 0, 1) * 100;
+          return `<div class="metric dual">
+            <div class="mk"><span>${dd[0]}</span><span>${bd[2]} → ${dd[2]}</span></div>
+            <div class="mbar2"><i class="b" style="width:${bv.toFixed(0)}%"></i><i class="a" style="width:${av.toFixed(0)}%"></i></div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="pm-adv">
+        <div class="pm-adv-t">逐项诊断</div>
+        <ul class="an-notes">${r.adv.map(x => `<li><b>${x.k}</b>：${x.v}</li>`).join('')}</ul>
+      </div>
+      ${after.notes && after.notes.length ? `<ul class="an-notes pm-after">${after.notes.map(n => `<li class="${n.c || ''}">${n.t}</li>`).join('')}</ul>` : ''}
+    </div>`;
+  }).join('');
+
+  $('#pmResult').innerHTML = sumCard + errCard + cards;
+}
+
+/* 复制优化结果 */
+function pmCopyResult() {
+  const res = window.__pmResult;
+  if (!res || !res.length) { toast('先点「开始分析」'); return; }
+  const lines = res.filter(r => !r.error).map(r => r.opt.nums.join(' ') + ((r.opt.extra || []).length ? ' + ' + r.opt.extra.join(' ') : ''));
+  if (!lines.length) { toast('没有可复制的号码'); return; }
+  copyText(lines.join('\n'), `已复制 ${lines.length} 组优化号码`);
+}
+
+/* 把优化结果直接放进结果区 */
+function pmUseOptimized() {
+  const res = window.__pmResult;
+  if (!res || !res.length) { toast('先点「开始分析」'); return; }
+  const okList = res.filter(r => !r.error);
+  if (!okList.length) { toast('没有可用的优化结果'); return; }
+  S.lastGen = okList.map(r => Object.assign({}, r.after, { extra: r.opt.extra || [] }))
+                     .sort((x, y) => y.score - x.score);
+  S.selected.clear(); S.lastGen.forEach((_, i) => S.selected.add(i));
+  S.kept = []; S.keptN = 0;
+  renderTickets(S.lastGen, 0, 0);
+  closePasteModal();
+  toast(`已放入 ${S.lastGen.length} 组优化号码`);
+}
+
+
+/* ---------- 分析弹层：单组 / 多组 ---------- */
+function openSingle(i) {
+  const a = S.lastGen[i];
+  if (!a) return;
+  $('#modalTitle').textContent = `第 ${i + 1} 组 · 单独分析`;
+  $('#modalBody').innerHTML = analysisCard(a, i);
+  openModal();
+}
+function openMulti() {
+  const idxs = [...S.selected].sort((a, b) => a - b);
+  if (!idxs.length) { toast('先勾选需要分析的号码'); return; }
+  $('#modalTitle').textContent = `所选 ${idxs.length} 组 · 综合分析`;
+  $('#modalBody').innerHTML = summaryCard(idxs) + idxs.map(i => analysisCard(S.lastGen[i], i)).join('');
+  openModal();
+}
+function openModal() {
+  $('#modal').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  $('#modalBody').scrollTop = 0;
+}
+function closeModal() {
+  $('#modal').classList.remove('on');
+  document.body.style.overflow = '';
+}
+
+function summaryCard(idxs) {
+  const list = idxs.map(i => S.lastGen[i]);
+  const avgScore = Math.round(list.reduce((s, a) => s + a.score, 0) / list.length);
+  const avgShare = list.reduce((s, a) => s + a.shareRisk, 0) / list.length;
+  let overlap = 0, pairs = 0;
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    overlap += list[i].st.nums.filter(v => list[j].st.nums.includes(v)).length; pairs++;
+  }
+  const avgOverlap = pairs ? overlap / pairs : 0;
+  let overall, ocls;
+  if (avgScore >= 70 && avgShare <= 0.25) { overall = '整体建议保留'; ocls = 'v-keep'; }
+  else if (avgScore >= 52) { overall = '建议微调后再用'; ocls = 'v-adjust'; }
+  else { overall = '建议重新生成'; ocls = 'v-redo'; }
+  return `<div class="an-card">
+    <div class="an-head"><span>所选 ${list.length} 组综合</span><span class="verdict ${ocls}">${overall}</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="mk"><span>平均贴合度</span></div><div class="mv">${avgScore} 分</div><div class="mbar"><i style="width:${avgScore}%"></i></div></div>
+      <div class="metric"><div class="mk"><span>平分风险</span></div><div class="mv">${avgShare <= 0.1 ? '低' : avgShare <= 0.25 ? '中' : '高'}</div><div class="mbar"><i style="width:${(1 - avgShare) * 100}%"></i></div></div>
+      <div class="metric"><div class="mk"><span>组间平均重号</span></div><div class="mv">${fmt(avgOverlap)} 个</div></div>
+      <div class="metric"><div class="mk"><span>理论中奖概率</span></div><div class="mv" style="font-size:10.5px">${CUR.jackpot}</div></div>
+    </div>
+    <ul class="an-notes">
+      <li>${avgOverlap <= 2 ? '组间重号少，覆盖面分散' : `组间重号偏多（${fmt(avgOverlap)} 个），想覆盖更多组合建议重新生成`}</li>
+      <li>${avgShare <= 0.1 ? '未检出大众手选特征，平分风险低' : '存在部分大众手选特征，中奖可能与多人平分'}</li>
+      <li>评分只反映结构是否常见、是否容易被他人同样选中，<b>不改变中奖概率</b></li>
+    </ul>
+  </div>`;
+}
+
+function analysisCard(a, i) {
+  const st = a.st, G = CUR;
+  const balls = st.nums.map(v => ballEl(v, G.main.cls)).join('') +
+    (a.extra && a.extra.length ? `<span class="sep">|</span>` + a.extra.map(v => ballEl(v, G.extra.cls)).join('') : '');
+  return `<div class="an-card">
+    <div class="an-head">
+      <span>第 ${i + 1} 组</span>
+      <span style="display:flex;gap:4px;flex-wrap:wrap">${balls}</span>
+      <span class="verdict ${a.vclass}">${a.verdict} · ${a.score} 分</span>
+    </div>
+    <div class="metrics">
+      ${a.dims.map(d => `<div class="metric"><div class="mk"><span>${d[0]}</span><span>${d[2]}</span></div><div class="mbar"><i style="width:${(clamp(d[1], 0, 1) * 100).toFixed(0)}%"></i></div></div>`).join('')}
+    </div>
+    <ul class="an-notes">${a.notes.map(n => `<li class="${n.c || ''}">${n.t}</li>`).join('')}</ul>
+  </div>`;
+}
+
+/* ---------- 频次 / 遗漏 / 近期 ---------- */
+function barsHTML(vals, max, cls, start, avg) {
+  return vals.map((v, i) => {
+    const n = i + start, w = max > 0 ? (v / max * 100) : 0;
+    const mark = v > avg * 1.15 ? '🔥' : v < avg * 0.85 ? '❄' : '';
+    return `<div class="bar"><span class="n" style="color:var(--${cls === 'b' ? 'blue' : 'red'})">${pad(n)}</span>
+      <div class="track"><div class="fill ${cls}" style="width:${w}%"></div></div>
+      <span class="v">${v} <span style="opacity:.7">${mark}</span></span></div>`;
+  }).join('');
+}
+
+function renderFreq() {
+  const G = CUR;
+  const all = Array.from({ length: G.main.max }, (_, i) => i + 1);
+  const vals = all.map(v => S.STATS.mainFreq[v] || 0);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  $('#freqRed').innerHTML = barsHTML(vals, Math.max(...vals), 'r', 1, avg);
+  $('#freqHint1').textContent = `平均每号 ${avg.toFixed(1)} 次`;
+  if (G.extra) {
+    const ev = Array.from({ length: G.extra.max }, (_, i) => i + 1).map(v => S.STATS.extraFreq[v] || 0);
+    const eavg = ev.reduce((a, b) => a + b, 0) / ev.length;
+    const fw = $('#freqExtraWrap'); if (fw) fw.style.display = '';
+    $('#freqBlue').innerHTML = barsHTML(ev, Math.max(...ev), 'b', 1, eavg);
+    $('#freqHint2').textContent = `平均每号 ${eavg.toFixed(1)} 次`;
+  } else { const fw = $('#freqExtraWrap'); if (fw) fw.style.display = 'none'; }
+}
+
+function renderOmit() {
+  const G = CUR;
+  const all = Array.from({ length: G.main.max }, (_, i) => i + 1);
+  const vals = all.map(v => S.omit[v] ?? S.DATA.length);
+  $('#omitRed').innerHTML = barsHTML(vals, Math.max(...vals), 'r', 1, vals.reduce((a, b) => a + b, 0) / vals.length);
+  const ow = $('#omitExtraWrap'); if (ow) ow.style.display = G.extra ? 'none' : 'none';
+}
+
+function renderRecent() {
+  $('#recentWrap').innerHTML = S.DATA.slice(-20).reverse().map(r => {
+    const balls = r.main.map(v => ballEl(v, CUR.main.cls)).join('') +
+      (r.extra.length ? `<span class="sep">|</span>` + r.extra.map(v => ballEl(v, CUR.extra.cls)).join('') : '');
+    return `<div class="ticket">${balls}<div class="meta"><div class="sub"><span>第 ${r.code} 期</span><span>${r.date}</span></div></div></div>`;
+  }).join('');
+}
+
+/* ---------- 复制 ---------- */
+function ticketText(a) {
+  return a.st.nums.map(pad).join(' ') + (a.extra && a.extra.length ? ' + ' + a.extra.map(pad).join(' ') : '');
+}
+function copyText(txt, ok) {
+  if (!txt) { toast('先勾选需要复制的号码'); return; }
+  const done = () => toast(ok);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done).catch(() => fb(txt, done));
+  else fb(txt, done);
+}
+function fb(txt, done) {
+  const ta = document.createElement('textarea');
+  ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败'); }
+  ta.remove();
+}
+
+/* ---------- 事件 ---------- */
+$('#gen').onclick = doGenerate;
+$('#keep').onclick = () => {
+  const idxs = [...S.selected].sort((a, b) => a - b);
+  if (!idxs.length) { toast('先勾选要保留的号码'); return; }
+  S.kept = idxs.map(i => S.lastGen[i]);
+  S.keptN = idxs[idxs.length - 1] + 1;
+  setFootnote(`共 ${S.lastGen.length} 组 · 已保留 ${idxs.length} 组 · 下次生成会保留它们`);
+  $$('#result .ticket').forEach(el => {
+    const i = +el.dataset.i;
+    el.querySelector('.badge-keep')?.remove();
+    el.classList.toggle('locked', i < S.keptN);
+    if (i < S.keptN) el.insertAdjacentHTML('afterbegin', '<span class="badge-keep">已保留</span>');
+  });
+  toast(`已锁定 ${idxs.length} 组`);
+};
+$('#analyzeAll').onclick = openMulti;
+$('#copySel').onclick = () => {
+  const idxs = [...S.selected].sort((a, b) => a - b);
+  copyText(idxs.map(i => ticketText(S.lastGen[i])).join('\n'), `已复制 ${idxs.length} 组`);
+};
+$('#copyAll').onclick = () => {
+  if (!S.lastGen.length) { toast('还没有生成号码'); return; }
+  copyText(S.lastGen.map(ticketText).join('\n'), `已复制全部 ${S.lastGen.length} 组`);
+};
+$('#clearSel').onclick = () => {
+  S.selected.clear();
+  $$('#result .ticket').forEach(el => el.classList.remove('sel'));
+  updateSelHint();
+};
+$('#count').oninput = () => { $('#vCount').textContent = $('#count').value; };
+$('#fitFloor').oninput = () => { $('#vFit').textContent = $('#fitFloor').value; };
+$('#modalKeep').onclick = () => { $('#keep').click(); };
+$('#modalCopy').onclick = () => { $('#copySel').click(); };
+$$('[data-close]').forEach(b => b.onclick = closeModal);
+$('#pasteBtn').onclick = openPasteModal;
+$('#pmAnalyze').onclick = runPasteAnalyze;
+$('#pmCopy').onclick = pmCopyResult;
+$('#pmUse').onclick = pmUseOptimized;
+$$('[data-pclose]').forEach(b => b.onclick = closePasteModal);
+$('#pasteModal').onclick = e => { if (e.target.id === 'pasteModal') closePasteModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePasteModal(); });
+
+$('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$$('.tab').forEach(t => {
+  t.onclick = () => {
+    $$('.tab').forEach(x => x.classList.remove('on'));
+    t.classList.add('on');
+    ['pick', 'freq', 'omit', 'recent', 'backtest'].forEach(n => {
+      $('#pane-' + n).style.display = n === t.dataset.tab ? '' : 'none';
+    });
+  };
+});
+
+
+/* =========================================================
+   历史回测：用当前配置 → 逐期生成 → 对照真实开奖 → 统计奖级与收支
+   诚实声明：回测只能说明"生成的号码结构长什么样"，不能证明提高中奖率。
+   ========================================================= */
+const PRIZE_NAME = { 1: '一等奖', 2: '二等奖', 3: '三等奖', 4: '四等奖', 5: '五等奖', 6: '六等奖', 7: '七等奖', 8: '八等奖', 9: '九等奖' };
+const FIXED_PRIZE = { 3: 10000, 4: 3000, 5: 300, 6: 200, 7: 100, 8: 15, 9: 5 };
+
+function prizeLevel(h, b, G) {
+  if (G.key === 'dlt') {
+    if (h === 5 && b === 2) return 1; if (h === 5 && b === 1) return 2; if (h === 5) return 3;
+    if (h === 4 && b === 2) return 4; if (h === 4 && b === 1) return 5; if (h === 3 && b === 2) return 6;
+    if (h === 4) return 7;
+    if (h === 3 && b === 1) return 8; if (h === 2 && b === 2) return 8; if (h === 0 && b === 2) return 8;
+    if (h === 3) return 9; if (h === 1 && b === 2) return 9; if (h === 2 && b === 1) return 9; if (h === 0 && b === 1) return 9;
+    return 0;
+  }
+  if (G.key === 'ssq') {
+    if (h === 6 && b === 1) return 1; if (h === 6) return 2;
+    if (h === 5 && b === 1) return 3; if (h === 5 || (h === 4 && b === 1)) return 4;
+    if (h === 4 || (h === 3 && b === 1)) return 5;
+    if (b === 1 || h === 2) return 6;
+    return 0;
+  }
+  if (G.key === 'qlc') {
+    if (h === 7 && b === 1) return 1; if (h === 7) return 2; if (h === 6 && b === 1) return 3;
+    if (h === 6 || (h === 5 && b === 1)) return 4; if (h === 5 || (h === 4 && b === 1)) return 5;
+    if (h === 4 || (h === 3 && b === 1)) return 6; if (b === 1) return 7;
+    return 0;
+  }
+  return 0;
+}
+
+function runBacktest(periods) {
+  const G = CUR, opts = readOpts();
+  if (G.key === 'kl8' || G.key === 'pl3') {
+    $('#btResult').innerHTML = `<div class="empty">${G.name} 的奖级规则较特殊，回测只支持双色球 / 大乐透 / 七乐彩</div>`;
+    return;
+  }
+  const K = Math.min(periods || 300, S.DATA.length);
+  $('#btResult').innerHTML = `<div class="empty"><span class="big">◦</span>回测中…（${K} 期 × ${opts.count} 注）</div>`;
+  setTimeout(() => {
+    const D = S.DATA;
+    const res = {};
+    let cost = 0, fixedWin = 0, notes = 0, hitMainTotal = 0, hitExtraTotal = 0;
+    const rows = [];
+    for (let k = 0; k < K; k++) {
+      const r = D[D.length - 1 - k];
+      const out = pickNumbers({ ...opts, count: opts.count }).out;
+      let rowBest = 0, rowWin = 0;
+      out.forEach(o => {
+        const h = o.st.nums.filter(v => r.main.includes(v)).length;
+        const b = (o.extra || []).filter(v => r.extra.includes(v)).length;
+        const l = prizeLevel(h, b, G);
+        res[l] = (res[l] || 0) + 1;
+        cost += 2; notes++;
+        hitMainTotal += h; hitExtraTotal += b;
+        if (l) { fixedWin += FIXED_PRIZE[l] || 0; rowWin += FIXED_PRIZE[l] || 0; if (!rowBest || l < rowBest) rowBest = l; }
+      });
+      rows.push({ code: r.code, date: r.date, main: r.main, extra: r.extra, best: rowBest, win: rowWin });
+    }
+    const rate = cost ? (fixedWin / cost * 100) : 0;
+    const avgH = notes ? (hitMainTotal / notes) : 0;
+    const avgB = notes ? (hitExtraTotal / notes) : 0;
+    const expH = G.main.pick * G.main.pick / G.main.max;
+    const expB = G.extra ? (G.extra.pick * G.extra.pick / G.extra.max) : 0;
+    const lv = Object.keys(res).map(Number).filter(x => x > 0).sort((a, b) => a - b);
+    const hitRows = rows.filter(x => x.best > 0);
+    $('#btResult').innerHTML = `
+      <div class="an-card">
+        <div class="an-head"><span>回测 ${K} 期 × ${opts.count} 注</span><span class="verdict ${rate >= 50 ? 'v-adjust' : 'v-redo'}">固定奖回报 ${fmt(rate)}%</span></div>
+        <div class="metrics">
+          <div class="metric"><div class="mk"><span>总注数</span></div><div class="mv">${notes}</div></div>
+          <div class="metric"><div class="mk"><span>投入</span></div><div class="mv">${cost} 元</div></div>
+          <div class="metric"><div class="mk"><span>固定奖回收</span></div><div class="mv">${fixedWin} 元</div></div>
+          <div class="metric"><div class="mk"><span>平均命中</span></div><div class="mv">${fmt(avgH, 2)} + ${fmt(avgB, 2)}</div></div>
+        </div>
+        <ul class="an-notes">
+          <li>固定奖回报率 <b>${fmt(rate)}%</b>：彩票本身是负期望设计，长期不可能靠选号盈利</li>
+          <li>平均每注命中主号 ${fmt(avgH, 2)} 个（纯随机期望 ${fmt(expH, 2)}）、附加号 ${fmt(avgB, 2)} 个（期望 ${fmt(expB, 2)}）</li>
+          <li>一、二等奖为浮动奖金，只单列次数、不计入金额</li>
+        </ul>
+      </div>
+      <div class="an-card">
+        <div class="an-head"><span>奖级分布</span><span>${hitRows.length} 期有过中奖</span></div>
+        <div class="metrics">
+          ${lv.map(l => `<div class="metric"><div class="mk"><span>${PRIZE_NAME[l]}</span><span>${FIXED_PRIZE[l] ? FIXED_PRIZE[l] + '元' : '浮动'}</span></div><div class="mv">${res[l]} 注</div><div class="mbar"><i style="width:${Math.min(100, res[l] / notes * 100 * 8)}%"></i></div></div>`).join('') || '<div class="metric"><div class="mk"><span>未中奖</span></div><div class="mv">全部未中</div></div>'}
+        </div>
+        <ul class="an-notes"><li>未中奖 ${res[0] || 0} 注，占 ${fmt((res[0] || 0) / notes * 100)}%</li></ul>
+      </div>
+      <div class="an-card">
+        <div class="an-head"><span>逐期明细（最近 20 条）</span><span>${G.name}</span></div>
+        <ul class="an-notes">
+          ${rows.slice(0, 20).map(x => `<li>${x.code} ${x.date} 开奖 ${x.main.join(' ')}${x.extra.length ? ' + ' + x.extra.join(' ') : ''} → <b>${x.best ? PRIZE_NAME[x.best] + ' ' + x.win + '元' : '未中'}</b></li>`).join('')}
+        </ul>
+      </div>`;
+  }, 30);
+}
+
+function bindBacktest() {
+  const a = $('#btRun100'), b = $('#btRun300'), c = $('#btRunAll');
+  if (a) a.onclick = () => runBacktest(100);
+  if (b) b.onclick = () => runBacktest(300);
+  if (c) c.onclick = () => runBacktest(S.DATA.length);
+}
+
+/* 启动 */
+globalThis.__ssqBoot = boot;
+bindBacktest();
+boot().catch(function (e) {
+  var r = document.getElementById('result');
+  if (r) r.innerHTML = '<div class="empty">启动失败：' + (e && e.message ? e.message : e) + '</div>';
+});
+
+</script>
+</body>
+</html>
