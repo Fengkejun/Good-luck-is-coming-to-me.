@@ -55,11 +55,14 @@ function scoreOf(nums, extra, G) {
 
 /* 硬门槛：不满足就淘汰 */
 function passHardRule(x, G, Q) {
-  if (G.key === 'pl3') {
+  if (G.key === 'pl3' || G.key === 'fc3d') {
     return x.span >= 3 && x.odd >= 1 && x.odd <= 2;
   }
+  if (G.type === 'digit') {
+    return x.span >= 4;
+  }
   if (G.key === 'kl8') {
-    return x.c.st.zone.filter((z) => z > 0).length >= 3;
+    return x.c.st.zone.filter((z) => z > 0).length >= Math.min(3, x.nums.length);
   }
   if (Q) {
     if (x.sum < Q.sum.p05 || x.sum > Q.sum.p95) return false;
@@ -87,8 +90,10 @@ export function selectBest(candidates, G, opt = {}) {
   const seen = new Set();
   const pool = [];
   for (const t of candidates) {
-    const nums = (t.nums || t.st?.nums || []).slice().sort((a, b) => a - b);
-    if (nums.length !== G.main.pick) continue;
+    const rawNums = (t.nums || t.st?.nums || []).slice();
+    const nums = G.type === 'digit' ? rawNums : rawNums.sort((a, b) => a - b);
+    const expectLen = G.key === 'kl8' ? (opt.pickCount || rawNums.length) : G.main.pick;
+    if (nums.length !== expectLen || !nums.length) continue;
     const extra = (t.extra || []).slice();
     const key = nums.join(',') + '|' + extra.join(',');
     if (seen.has(key)) continue;
@@ -127,10 +132,12 @@ export function selectBest(candidates, G, opt = {}) {
       if (usedIdx.has(i)) continue;
       const x = ordered[i];
 
-      /* 组间重号硬约束 */
+      /* 组间重号硬约束（数字彩 0-9 池仅 10 个数字，不套用乐透球重号硬限制） */
       let ovBad = false;
-      for (const p of picked) {
-        if (overlapOf(p.nums, x.nums) > maxOverlap) { ovBad = true; break; }
+      if (G.type !== 'digit') {
+        for (const p of picked) {
+          if (overlapOf(p.nums, x.nums) > maxOverlap) { ovBad = true; break; }
+        }
       }
       if (ovBad) continue;
 
@@ -177,11 +184,19 @@ export function selectBest(candidates, G, opt = {}) {
           /* 放宽时仍不允许过于极端的结构 */
           if (Q && (x.sum < Q.sum.p05 || x.sum > Q.sum.p95)) continue;
           const ovs = picked.map((p) => overlapOf(p.nums, x.nums));
-          if (ovs.some((o) => o > maxOverlap + extra)) continue;
+          if (G.type !== 'digit' && ovs.some((o) => o > maxOverlap + extra)) continue;
           const total = (x.score / 100) * 50 - Math.max(0, Math.abs(x.sum - target)) * 0.5
             - zoneCount[x.zone] * 3;
           if (total > bestScore) { bestScore = total; bestI = i; }
         }
+      }
+    }
+
+    /* 最终兜底：只要候选池还有未选组，挑最高分补齐 */
+    if (bestI < 0) {
+      for (let i = 0; i < ordered.length; i++) {
+        if (usedIdx.has(i)) continue;
+        if (bestI < 0 || ordered[i].score > ordered[bestI].score) bestI = i;
       }
     }
 

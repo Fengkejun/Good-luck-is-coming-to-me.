@@ -1,0 +1,4707 @@
+{
+  "updatedAt": "2026-12-03T05:20:13.699Z",
+  "games": {
+    "ssq": {
+      "code": "2026138",
+      "date": "2026-12-01",
+      "sales": "415603464",
+      "pool": "1208159416",
+      "content": "江苏1注，江西1注，四川1注，共3注。",
+      "prizes": [
+        {
+          "level": "一等奖",
+          "count": "3",
+          "amount": "10000000"
+        },
+        {
+          "level": "二等奖",
+          "count": "78",
+          "amount": "324314"
+        },
+        {
+          "level": "三等奖",
+          "count": "1508",
+          "amount": "3000"
+        },
+        {
+          "level": "四等奖",
+          "count": "71069",
+          "amount": "200"
+        },
+        {
+          "level": "五等奖",
+          "count": "1342359",
+          "amount": "10"
+        },
+        {
+          "level": "六等奖",
+          "count": "14059625",
+          "amount": "5"
+        }
+      ],
+      "recentDetails": [
+        {
+          "code": "2026138",
+          "date": "2026-12-01",
+          "sales": "415603464",
+          "pool": "1208159416",
+          "content": "江苏1注，江西1注，四川1注，共3注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "3",
+              "amount": "10000000"
+            },
+            {
+              "level": "二等奖",
+              "count": "78",
+              "amount": "324314"
+            },
+            {
+              "level": "三等奖",
+              "count": "1508",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "71069",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1342359",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "14059625",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026137",
+          "date": "2026-11-29",
+          "sales": "450203166",
+          "pool": "1162269780",
+          "content": "安徽2注，山东2注，广东2注，陕西2注，新疆2注，深圳2注，共12注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "12",
+              "amount": "6755991"
+            },
+            {
+              "level": "二等奖",
+              "count": "369",
+              "amount": "71381"
+            },
+            {
+              "level": "三等奖",
+              "count": "2966",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "120952",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "2053354",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "12323624",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026136",
+          "date": "2026-11-26",
+          "sales": "417083012",
+          "pool": "1164322060",
+          "content": "北京1注，江苏1注，浙江1注，云南3注，陕西1注，共7注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "7",
+              "amount": "7654058"
+            },
+            {
+              "level": "二等奖",
+              "count": "138",
+              "amount": "168282"
+            },
+            {
+              "level": "三等奖",
+              "count": "1990",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "100271",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1728091",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "13634704",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026135",
+          "date": "2026-11-24",
+          "sales": "409302648",
+          "pool": "1148231435",
+          "content": "山西1注，吉林1注，浙江2注，安徽2注，山东2注，湖南1注，广东2注，陕西2注，共13注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "13",
+              "amount": "6629354"
+            },
+            {
+              "level": "二等奖",
+              "count": "188",
+              "amount": "140835"
+            },
+            {
+              "level": "三等奖",
+              "count": "1708",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "86454",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1563874",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "11319347",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026134",
+          "date": "2026-11-22",
+          "sales": "435713586",
+          "pool": "1154982023",
+          "content": "江苏1注，福建1注，广东1注，四川1注，云南2注，新疆1注，深圳6注，共13注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "13",
+              "amount": "6115183"
+            },
+            {
+              "level": "二等奖",
+              "count": "177",
+              "amount": "102382"
+            },
+            {
+              "level": "三等奖",
+              "count": "2583",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "108192",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1815077",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "18694906",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026133",
+          "date": "2026-11-19",
+          "sales": "404226736",
+          "pool": "1180114197",
+          "content": "山西1注，浙江1注，江西1注，山东1注，湖北10注，广西1注，四川1注，深圳1注，共17注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "17",
+              "amount": "5882352"
+            },
+            {
+              "level": "二等奖",
+              "count": "140",
+              "amount": "152892"
+            },
+            {
+              "level": "三等奖",
+              "count": "1841",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "96282",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1744620",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "14045153",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026132",
+          "date": "2026-11-17",
+          "sales": "402998740",
+          "pool": "1215899380",
+          "content": "北京1注，河北1注，吉林1注，山东2注，重庆1注，河南2注，云南1注，宁夏1注，新疆1注，共11注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "11",
+              "amount": "6848394"
+            },
+            {
+              "level": "二等奖",
+              "count": "192",
+              "amount": "132372"
+            },
+            {
+              "level": "三等奖",
+              "count": "1939",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "94732",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1731750",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "10745356",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026131",
+          "date": "2026-11-15",
+          "sales": "438881432",
+          "pool": "1214985444",
+          "content": "广东1注，广西1注，宁夏2注，共4注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "4",
+              "amount": "10000000"
+            },
+            {
+              "level": "二等奖",
+              "count": "97",
+              "amount": "335881"
+            },
+            {
+              "level": "三等奖",
+              "count": "1329",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "71126",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1411574",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "10480351",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026130",
+          "date": "2026-11-12",
+          "sales": "415319170",
+          "pool": "1157243790",
+          "content": "山西1注，内蒙古1注，浙江2注，山东2注，广西2注，四川1注，共9注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "9",
+              "amount": "7754218"
+            },
+            {
+              "level": "二等奖",
+              "count": "160",
+              "amount": "193655"
+            },
+            {
+              "level": "三等奖",
+              "count": "1334",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "68674",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1342591",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "9680771",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026129",
+          "date": "2026-11-10",
+          "sales": "409899552",
+          "pool": "1134076885",
+          "content": "河北1注，辽宁2注，吉林1注，江苏2注，浙江1注，安徽1注，江西1注，山东7注，重庆3注，河南2注，湖北1注，湖南2注，广东1注，四川10注，云南1注，陕西6注，宁夏1注，新疆2注，深圳2注，共47注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "47",
+              "amount": "2127659"
+            },
+            {
+              "level": "二等奖",
+              "count": "304",
+              "amount": "65451"
+            },
+            {
+              "level": "三等奖",
+              "count": "2949",
+              "amount": "3000"
+            },
+            {
+              "level": "四等奖",
+              "count": "119892",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "1880589",
+              "amount": "10"
+            },
+            {
+              "level": "六等奖",
+              "count": "13926103",
+              "amount": "5"
+            }
+          ]
+        }
+      ]
+    },
+    "qlc": {
+      "code": "2026139",
+      "date": "2026-12-02",
+      "sales": "3520852",
+      "pool": "1436993",
+      "content": "共0注。",
+      "prizes": [
+        {
+          "level": "一等奖",
+          "count": "0",
+          "amount": "0"
+        },
+        {
+          "level": "二等奖",
+          "count": "7",
+          "amount": "16087"
+        },
+        {
+          "level": "三等奖",
+          "count": "137",
+          "amount": "1643"
+        },
+        {
+          "level": "四等奖",
+          "count": "346",
+          "amount": "200"
+        },
+        {
+          "level": "五等奖",
+          "count": "4370",
+          "amount": "50"
+        },
+        {
+          "level": "六等奖",
+          "count": "7047",
+          "amount": "10"
+        },
+        {
+          "level": "七等奖",
+          "count": "48186",
+          "amount": "5"
+        }
+      ],
+      "recentDetails": [
+        {
+          "code": "2026139",
+          "date": "2026-12-02",
+          "sales": "3520852",
+          "pool": "1436993",
+          "content": "共0注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "二等奖",
+              "count": "7",
+              "amount": "16087"
+            },
+            {
+              "level": "三等奖",
+              "count": "137",
+              "amount": "1643"
+            },
+            {
+              "level": "四等奖",
+              "count": "346",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "4370",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "7047",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "48186",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026138",
+          "date": "2026-11-30",
+          "sales": "2849378",
+          "pool": "648711",
+          "content": "共0注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "二等奖",
+              "count": "7",
+              "amount": "13239"
+            },
+            {
+              "level": "三等奖",
+              "count": "96",
+              "amount": "1930"
+            },
+            {
+              "level": "四等奖",
+              "count": "328",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "3259",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "5540",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "37103",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026137",
+          "date": "2026-11-27",
+          "sales": "3613568",
+          "pool": "0",
+          "content": "河北1注，共1注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "1",
+              "amount": "789556"
+            },
+            {
+              "level": "二等奖",
+              "count": "5",
+              "amount": "22558"
+            },
+            {
+              "level": "三等奖",
+              "count": "158",
+              "amount": "1427"
+            },
+            {
+              "level": "四等奖",
+              "count": "569",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "4295",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "7901",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "47030",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026136",
+          "date": "2026-11-25",
+          "sales": "5683156",
+          "pool": "0",
+          "content": "上海1注，江西1注，山东1注，云南1注，共4注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "4",
+              "amount": "1079836"
+            },
+            {
+              "level": "二等奖",
+              "count": "4",
+              "amount": "52942"
+            },
+            {
+              "level": "三等奖",
+              "count": "112",
+              "amount": "3781"
+            },
+            {
+              "level": "四等奖",
+              "count": "383",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "4533",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "9138",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "54482",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026135",
+          "date": "2026-11-23",
+          "sales": "4719322",
+          "pool": "2836950",
+          "content": "共0注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "二等奖",
+              "count": "3",
+              "amount": "54730"
+            },
+            {
+              "level": "三等奖",
+              "count": "122",
+              "amount": "2691"
+            },
+            {
+              "level": "四等奖",
+              "count": "447",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "4559",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "8767",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "53109",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026134",
+          "date": "2026-11-20",
+          "sales": "4568042",
+          "pool": "1687619",
+          "content": "共0注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "二等奖",
+              "count": "6",
+              "amount": "25237"
+            },
+            {
+              "level": "三等奖",
+              "count": "116",
+              "amount": "2610"
+            },
+            {
+              "level": "四等奖",
+              "count": "566",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "4685",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "9717",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "55900",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026133",
+          "date": "2026-11-18",
+          "sales": "2763714",
+          "pool": "627665",
+          "content": "共0注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "二等奖",
+              "count": "3",
+              "amount": "29888"
+            },
+            {
+              "level": "三等奖",
+              "count": "85",
+              "amount": "2109"
+            },
+            {
+              "level": "四等奖",
+              "count": "270",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "3333",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "5646",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "36089",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026132",
+          "date": "2026-11-16",
+          "sales": "2992108",
+          "pool": "0",
+          "content": "山东1注，共1注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "1",
+              "amount": "660693"
+            },
+            {
+              "level": "二等奖",
+              "count": "8",
+              "amount": "11798"
+            },
+            {
+              "level": "三等奖",
+              "count": "111",
+              "amount": "1700"
+            },
+            {
+              "level": "四等奖",
+              "count": "378",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "3597",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "6437",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "40493",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026131",
+          "date": "2026-11-13",
+          "sales": "4759486",
+          "pool": "0",
+          "content": "江苏1注，山东1注，共2注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "2",
+              "amount": "810257"
+            },
+            {
+              "level": "二等奖",
+              "count": "10",
+              "amount": "11969"
+            },
+            {
+              "level": "三等奖",
+              "count": "407",
+              "amount": "588"
+            },
+            {
+              "level": "四等奖",
+              "count": "713",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "9705",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "9821",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "81829",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "2026130",
+          "date": "2026-11-11",
+          "sales": "2785244",
+          "pool": "782654",
+          "content": "共0注。",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "二等奖",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "三等奖",
+              "count": "63",
+              "amount": "3105"
+            },
+            {
+              "level": "四等奖",
+              "count": "241",
+              "amount": "200"
+            },
+            {
+              "level": "五等奖",
+              "count": "2522",
+              "amount": "50"
+            },
+            {
+              "level": "六等奖",
+              "count": "5136",
+              "amount": "10"
+            },
+            {
+              "level": "七等奖",
+              "count": "32158",
+              "amount": "5"
+            }
+          ]
+        }
+      ]
+    },
+    "kl8": {
+      "code": "2026322",
+      "date": "2026-12-02",
+      "sales": "106072028",
+      "pool": "111119402.62",
+      "content": "",
+      "prizes": [
+        {
+          "level": "x10z10",
+          "count": "0",
+          "amount": "0"
+        },
+        {
+          "level": "x10z9",
+          "count": "55",
+          "amount": "8000"
+        },
+        {
+          "level": "x10z8",
+          "count": "1696",
+          "amount": "720"
+        },
+        {
+          "level": "x10z7",
+          "count": "19128",
+          "amount": "80"
+        },
+        {
+          "level": "x10z6",
+          "count": "127224",
+          "amount": "5"
+        },
+        {
+          "level": "x10z5",
+          "count": "503610",
+          "amount": "3"
+        },
+        {
+          "level": "x10z0",
+          "count": "226747",
+          "amount": "2"
+        },
+        {
+          "level": "x9z9",
+          "count": "2",
+          "amount": "250000"
+        },
+        {
+          "level": "x9z8",
+          "count": "280",
+          "amount": "2000"
+        },
+        {
+          "level": "x9z7",
+          "count": "4639",
+          "amount": "225"
+        },
+        {
+          "level": "x9z6",
+          "count": "42440",
+          "amount": "22"
+        },
+        {
+          "level": "x9z5",
+          "count": "211795",
+          "amount": "5"
+        },
+        {
+          "level": "x9z4",
+          "count": "651698",
+          "amount": "3"
+        },
+        {
+          "level": "x9z0",
+          "count": "187921",
+          "amount": "2"
+        },
+        {
+          "level": "x8z8",
+          "count": "117",
+          "amount": "50000"
+        },
+        {
+          "level": "x8z7",
+          "count": "847",
+          "amount": "800"
+        },
+        {
+          "level": "x8z6",
+          "count": "13728",
+          "amount": "80"
+        },
+        {
+          "level": "x8z5",
+          "count": "92570",
+          "amount": "10"
+        },
+        {
+          "level": "x8z4",
+          "count": "349141",
+          "amount": "3"
+        },
+        {
+          "level": "x8z0",
+          "count": "166712",
+          "amount": "2"
+        },
+        {
+          "level": "x7z7",
+          "count": "113",
+          "amount": "8500"
+        },
+        {
+          "level": "x7z6",
+          "count": "4494",
+          "amount": "300"
+        },
+        {
+          "level": "x7z5",
+          "count": "50746",
+          "amount": "30"
+        },
+        {
+          "level": "x7z4",
+          "count": "250489",
+          "amount": "4"
+        },
+        {
+          "level": "x7z0",
+          "count": "245208",
+          "amount": "2"
+        },
+        {
+          "level": "x6z6",
+          "count": "1542",
+          "amount": "2880"
+        },
+        {
+          "level": "x6z5",
+          "count": "40594",
+          "amount": "30"
+        },
+        {
+          "level": "x6z4",
+          "count": "323260",
+          "amount": "10"
+        },
+        {
+          "level": "x6z3",
+          "count": "1195899",
+          "amount": "3"
+        },
+        {
+          "level": "x5z5",
+          "count": "21680",
+          "amount": "1000"
+        },
+        {
+          "level": "x5z4",
+          "count": "374332",
+          "amount": "20"
+        },
+        {
+          "level": "x5z3",
+          "count": "2262773",
+          "amount": "3"
+        },
+        {
+          "level": "x4z4",
+          "count": "6278",
+          "amount": "93"
+        },
+        {
+          "level": "x4z3",
+          "count": "86821",
+          "amount": "5"
+        },
+        {
+          "level": "x4z2",
+          "count": "348975",
+          "amount": "3"
+        },
+        {
+          "level": "x3z3",
+          "count": "69857",
+          "amount": "52"
+        },
+        {
+          "level": "x3z2",
+          "count": "589919",
+          "amount": "3"
+        },
+        {
+          "level": "x2z2",
+          "count": "484153",
+          "amount": "19"
+        },
+        {
+          "level": "x1z1",
+          "count": "90990",
+          "amount": "4.5"
+        }
+      ],
+      "recentDetails": [
+        {
+          "code": "2026322",
+          "date": "2026-12-02",
+          "sales": "106072028",
+          "pool": "111119402.62",
+          "content": "",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x10z9",
+              "count": "55",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "1696",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "19128",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "127224",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "503610",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "226747",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "2",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "280",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "4639",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "42440",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "211795",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "651698",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "187921",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "117",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "847",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "13728",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "92570",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "349141",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "166712",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "113",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "4494",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "50746",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "250489",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "245208",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "1542",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "40594",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "323260",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "1195899",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "21680",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "374332",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "2262773",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "6278",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "86821",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "348975",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "69857",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "589919",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "484153",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "90990",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026321",
+          "date": "2026-12-01",
+          "sales": "105199852",
+          "pool": "110411525.52",
+          "content": "",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x10z9",
+              "count": "23",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "816",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "10323",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "77635",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "363595",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "312416",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x9z8",
+              "count": "68",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "1832",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "21635",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "131074",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "482883",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "254965",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "9",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "268",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "5838",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "47354",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "228903",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "242446",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "49",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "1593",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "22047",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "145096",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "343865",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "610",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "15343",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "172570",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "827856",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "8345",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "185322",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1459226",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "2356",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "45532",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "268717",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "32093",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "415173",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "389938",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "64951",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026320",
+          "date": "2026-11-30",
+          "sales": "105670912",
+          "pool": "104674117.58",
+          "content": "",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x10z9",
+              "count": "45",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "942",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "11469",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "83171",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "373635",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "305183",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "2",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "148",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "2730",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "24544",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "137055",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "474495",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "257087",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "10",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "535",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "7516",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "55541",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "244163",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "258268",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "72",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "2072",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "25705",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "155465",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "367569",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "940",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "20882",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "179267",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "806960",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "11975",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "208875",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1460465",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "4320",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "61259",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "263840",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "42186",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "400160",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "314677",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "67860",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026319",
+          "date": "2026-11-29",
+          "sales": "103054678",
+          "pool": "100435654.18",
+          "content": "湖南1注。",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "1",
+              "amount": "5000000"
+            },
+            {
+              "level": "x10z9",
+              "count": "63",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "995",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "11031",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "80045",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "367570",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "315776",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "2",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "66",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "1842",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "21046",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "131418",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "478161",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "261566",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "2",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "332",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "5579",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "48255",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "234712",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "265716",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "30",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "1583",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "22820",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "147861",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "351637",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "504",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "15143",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "168735",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "796794",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "9345",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "199291",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1464053",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "3174",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "49408",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "264588",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "34126",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "381283",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "279868",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "36928",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026318",
+          "date": "2026-11-28",
+          "sales": "102360948",
+          "pool": "100928544.42",
+          "content": "云南1注。",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "1",
+              "amount": "5000000"
+            },
+            {
+              "level": "x10z9",
+              "count": "82",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "1139",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "13074",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "89772",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "387767",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "291297",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "4",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "165",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "2991",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "28126",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "153536",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "505438",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "240846",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "9",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "557",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "7959",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "59294",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "247907",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "240091",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "69",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "2550",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "28461",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "165512",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "334909",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "932",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "24955",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "198473",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "842987",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "14714",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "254179",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1636495",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "5526",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "63887",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "276435",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "48016",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "487578",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "319570",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "56908",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026317",
+          "date": "2026-11-27",
+          "sales": "115776168",
+          "pool": "103381393.18",
+          "content": "湖南1注。",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "1",
+              "amount": "5000000"
+            },
+            {
+              "level": "x10z9",
+              "count": "59",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "1392",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "16541",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "119405",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "539505",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "364437",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "3",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "134",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "2847",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "29715",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "168111",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "582953",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "260853",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "1",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "477",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "7939",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "64002",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "281480",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "257173",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "61",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "2889",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "31236",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "183209",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "357268",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "584",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "22895",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "210318",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "905850",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "12932",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "246542",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1712280",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "3805",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "56341",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "299546",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "45311",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "441665",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "558375",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "77649",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026316",
+          "date": "2026-11-26",
+          "sales": "103468090",
+          "pool": "103230193.24",
+          "content": "",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x10z9",
+              "count": "38",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "811",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "9538",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "72083",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "339064",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "313588",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "1",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "98",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "2287",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "21169",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "121922",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "451637",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "260736",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "16",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "413",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "5836",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "48980",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "228644",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "256786",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "67",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "1831",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "23813",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "146995",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "360342",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "670",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "15241",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "162983",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "758762",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "9981",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "187178",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1379351",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "5711",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "54529",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "263901",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "34075",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "395600",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "274061",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "57959",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026315",
+          "date": "2026-11-25",
+          "sales": "103730688",
+          "pool": "98085946.58",
+          "content": "",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x10z9",
+              "count": "54",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "1231",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "14568",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "95587",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "408134",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "273961",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "10",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "237",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "3585",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "30995",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "163553",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "532168",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "225803",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "17",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "580",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "9814",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "70239",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "276345",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "217456",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "66",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "2724",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "31089",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "189241",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "309899",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "1097",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "22611",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "220354",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "919496",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "15392",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "300747",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1735251",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "4178",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "60718",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "282178",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "47881",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "448432",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "460378",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "89661",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026314",
+          "date": "2026-11-24",
+          "sales": "104216276",
+          "pool": "97707308.72",
+          "content": "",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x10z9",
+              "count": "35",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "684",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "8725",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "70507",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "344576",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "291582",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "1",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "85",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "2203",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "21993",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "130610",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "480033",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "223223",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "0",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "303",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "5893",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "48735",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "230875",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "218400",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "57",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "1798",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "23816",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "155814",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "304948",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "967",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "20262",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "187196",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "838230",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "10491",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "224431",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1593016",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "3385",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "60323",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "292502",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "47231",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "497799",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "707102",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "694782",
+              "amount": "4.5"
+            }
+          ]
+        },
+        {
+          "code": "2026313",
+          "date": "2026-11-23",
+          "sales": "107006714",
+          "pool": "92705110.92",
+          "content": "",
+          "prizes": [
+            {
+              "level": "x10z10",
+              "count": "0",
+              "amount": "0"
+            },
+            {
+              "level": "x10z9",
+              "count": "30",
+              "amount": "8000"
+            },
+            {
+              "level": "x10z8",
+              "count": "684",
+              "amount": "720"
+            },
+            {
+              "level": "x10z7",
+              "count": "8771",
+              "amount": "80"
+            },
+            {
+              "level": "x10z6",
+              "count": "66579",
+              "amount": "5"
+            },
+            {
+              "level": "x10z5",
+              "count": "314120",
+              "amount": "3"
+            },
+            {
+              "level": "x10z0",
+              "count": "349664",
+              "amount": "2"
+            },
+            {
+              "level": "x9z9",
+              "count": "2",
+              "amount": "250000"
+            },
+            {
+              "level": "x9z8",
+              "count": "116",
+              "amount": "2000"
+            },
+            {
+              "level": "x9z7",
+              "count": "1514",
+              "amount": "225"
+            },
+            {
+              "level": "x9z6",
+              "count": "18346",
+              "amount": "22"
+            },
+            {
+              "level": "x9z5",
+              "count": "112489",
+              "amount": "5"
+            },
+            {
+              "level": "x9z4",
+              "count": "419607",
+              "amount": "3"
+            },
+            {
+              "level": "x9z0",
+              "count": "308361",
+              "amount": "2"
+            },
+            {
+              "level": "x8z8",
+              "count": "3",
+              "amount": "50000"
+            },
+            {
+              "level": "x8z7",
+              "count": "266",
+              "amount": "800"
+            },
+            {
+              "level": "x8z6",
+              "count": "4914",
+              "amount": "80"
+            },
+            {
+              "level": "x8z5",
+              "count": "42010",
+              "amount": "10"
+            },
+            {
+              "level": "x8z4",
+              "count": "201157",
+              "amount": "3"
+            },
+            {
+              "level": "x8z0",
+              "count": "308080",
+              "amount": "2"
+            },
+            {
+              "level": "x7z7",
+              "count": "42",
+              "amount": "8500"
+            },
+            {
+              "level": "x7z6",
+              "count": "1298",
+              "amount": "300"
+            },
+            {
+              "level": "x7z5",
+              "count": "19378",
+              "amount": "30"
+            },
+            {
+              "level": "x7z4",
+              "count": "124841",
+              "amount": "4"
+            },
+            {
+              "level": "x7z0",
+              "count": "431891",
+              "amount": "2"
+            },
+            {
+              "level": "x6z6",
+              "count": "560",
+              "amount": "2880"
+            },
+            {
+              "level": "x6z5",
+              "count": "14923",
+              "amount": "30"
+            },
+            {
+              "level": "x6z4",
+              "count": "142856",
+              "amount": "10"
+            },
+            {
+              "level": "x6z3",
+              "count": "711426",
+              "amount": "3"
+            },
+            {
+              "level": "x5z5",
+              "count": "7954",
+              "amount": "1000"
+            },
+            {
+              "level": "x5z4",
+              "count": "172262",
+              "amount": "20"
+            },
+            {
+              "level": "x5z3",
+              "count": "1281781",
+              "amount": "3"
+            },
+            {
+              "level": "x4z4",
+              "count": "2325",
+              "amount": "93"
+            },
+            {
+              "level": "x4z3",
+              "count": "48270",
+              "amount": "5"
+            },
+            {
+              "level": "x4z2",
+              "count": "223290",
+              "amount": "3"
+            },
+            {
+              "level": "x3z3",
+              "count": "32872",
+              "amount": "52"
+            },
+            {
+              "level": "x3z2",
+              "count": "356783",
+              "amount": "3"
+            },
+            {
+              "level": "x2z2",
+              "count": "296072",
+              "amount": "19"
+            },
+            {
+              "level": "x1z1",
+              "count": "40253",
+              "amount": "4.5"
+            }
+          ]
+        }
+      ]
+    },
+    "fc3d": {
+      "code": "2026322",
+      "date": "2026-12-02",
+      "sales": "102995530",
+      "pool": "",
+      "content": "",
+      "prizes": [],
+      "recentDetails": [
+        {
+          "code": "2026322",
+          "date": "2026-12-02",
+          "sales": "102995530",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026321",
+          "date": "2026-12-01",
+          "sales": "103112498",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026320",
+          "date": "2026-11-30",
+          "sales": "103276494",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026319",
+          "date": "2026-11-29",
+          "sales": "100330214",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026318",
+          "date": "2026-11-28",
+          "sales": "97900474",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026317",
+          "date": "2026-11-27",
+          "sales": "107861012",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026316",
+          "date": "2026-11-26",
+          "sales": "101967494",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026315",
+          "date": "2026-11-25",
+          "sales": "107628906",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026314",
+          "date": "2026-11-24",
+          "sales": "104678984",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        },
+        {
+          "code": "2026313",
+          "date": "2026-11-23",
+          "sales": "106369536",
+          "pool": "",
+          "content": "",
+          "prizes": []
+        }
+      ]
+    },
+    "dlt": {
+      "code": "26138",
+      "date": "2026-12-02",
+      "sales": "327,001,655",
+      "pool": "720,239,183.45",
+      "content": "",
+      "prizes": [
+        {
+          "level": "一等奖",
+          "count": "22",
+          "amount": "2,808,988"
+        },
+        {
+          "level": "一等奖(追加)",
+          "count": "17",
+          "amount": "2,247,191"
+        },
+        {
+          "level": "二等奖",
+          "count": "188",
+          "amount": "46,274"
+        },
+        {
+          "level": "二等奖(追加)",
+          "count": "51",
+          "amount": "37,019"
+        },
+        {
+          "level": "三等奖",
+          "count": "2,322",
+          "amount": "6,666"
+        },
+        {
+          "level": "四等奖",
+          "count": "27,416",
+          "amount": "380"
+        },
+        {
+          "level": "五等奖",
+          "count": "99,588",
+          "amount": "200"
+        },
+        {
+          "level": "六等奖",
+          "count": "1,078,755",
+          "amount": "18"
+        },
+        {
+          "level": "七等奖",
+          "count": "9,790,038",
+          "amount": "7"
+        }
+      ],
+      "recentDetails": [
+        {
+          "code": "26138",
+          "date": "2026-12-02",
+          "sales": "327,001,655",
+          "pool": "720,239,183.45",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "22",
+              "amount": "2,808,988"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "17",
+              "amount": "2,247,191"
+            },
+            {
+              "level": "二等奖",
+              "count": "188",
+              "amount": "46,274"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "51",
+              "amount": "37,019"
+            },
+            {
+              "level": "三等奖",
+              "count": "2,322",
+              "amount": "6,666"
+            },
+            {
+              "level": "四等奖",
+              "count": "27,416",
+              "amount": "380"
+            },
+            {
+              "level": "五等奖",
+              "count": "99,588",
+              "amount": "200"
+            },
+            {
+              "level": "六等奖",
+              "count": "1,078,755",
+              "amount": "18"
+            },
+            {
+              "level": "七等奖",
+              "count": "9,790,038",
+              "amount": "7"
+            }
+          ]
+        },
+        {
+          "code": "26137",
+          "date": "2026-11-30",
+          "sales": "331,984,813",
+          "pool": "804,357,889.68",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "2",
+              "amount": "9,622,283"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "1",
+              "amount": "7,697,826"
+            },
+            {
+              "level": "二等奖",
+              "count": "153",
+              "amount": "71,190"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "36",
+              "amount": "56,952"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,486",
+              "amount": "6,666"
+            },
+            {
+              "level": "四等奖",
+              "count": "23,473",
+              "amount": "380"
+            },
+            {
+              "level": "五等奖",
+              "count": "81,813",
+              "amount": "200"
+            },
+            {
+              "level": "六等奖",
+              "count": "1,071,747",
+              "amount": "18"
+            },
+            {
+              "level": "七等奖",
+              "count": "10,833,873",
+              "amount": "7"
+            }
+          ]
+        },
+        {
+          "code": "26136",
+          "date": "2026-11-28",
+          "sales": "344,104,564",
+          "pool": "811,886,692.61",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "5",
+              "amount": "8,485,209"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "85",
+              "amount": "207,902"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "9",
+              "amount": "166,322"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,087",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "15,536",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "65,171",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "897,312",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "9,629,975",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26135",
+          "date": "2026-11-25",
+          "sales": "321,877,177",
+          "pool": "786,351,158.42",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "4",
+              "amount": "9,146,014"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "99",
+              "amount": "149,283"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "29",
+              "amount": "119,426"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,037",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "18,036",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "62,706",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "809,916",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "8,529,816",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26134",
+          "date": "2026-11-23",
+          "sales": "322,443,031",
+          "pool": "758,257,386.32",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "5",
+              "amount": "6,208,303"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "1",
+              "amount": "4,966,642"
+            },
+            {
+              "level": "二等奖",
+              "count": "268",
+              "amount": "24,835"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "53",
+              "amount": "19,868"
+            },
+            {
+              "level": "三等奖",
+              "count": "3,138",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "35,559",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "204,652",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "1,045,011",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "10,045,123",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26133",
+          "date": "2026-11-21",
+          "sales": "343,261,615",
+          "pool": "766,933,719.31",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "5",
+              "amount": "7,367,247"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "2",
+              "amount": "5,893,797"
+            },
+            {
+              "level": "二等奖",
+              "count": "108",
+              "amount": "140,410"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "18",
+              "amount": "112,328"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,206",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "22,847",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "75,885",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "1,056,336",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "9,993,428",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26132",
+          "date": "2026-11-18",
+          "sales": "321,917,081",
+          "pool": "754,624,605.73",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "3",
+              "amount": "8,814,866"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "1",
+              "amount": "7,051,893"
+            },
+            {
+              "level": "二等奖",
+              "count": "128",
+              "amount": "101,697"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "36",
+              "amount": "81,357"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,347",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "28,871",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "82,341",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "922,021",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "8,735,829",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26131",
+          "date": "2026-11-16",
+          "sales": "323,417,845",
+          "pool": "731,584,779.11",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "8",
+              "amount": "6,352,665"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "4",
+              "amount": "5,082,132"
+            },
+            {
+              "level": "二等奖",
+              "count": "139",
+              "amount": "100,754"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "33",
+              "amount": "80,603"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,506",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "20,232",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "77,793",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "882,583",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "8,843,634",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26130",
+          "date": "2026-11-14",
+          "sales": "343,462,222",
+          "pool": "743,650,197.26",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "11",
+              "amount": "5,926,591"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "4",
+              "amount": "4,741,273"
+            },
+            {
+              "level": "二等奖",
+              "count": "123",
+              "amount": "105,954"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "17",
+              "amount": "84,763"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,684",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "26,595",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "95,897",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "1,170,582",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "10,833,338",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26129",
+          "date": "2026-11-11",
+          "sales": "324,789,783",
+          "pool": "776,493,146.37",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "4",
+              "amount": "7,805,176"
+            },
+            {
+              "level": "一等奖(追加)",
+              "count": "2",
+              "amount": "6,244,141"
+            },
+            {
+              "level": "二等奖",
+              "count": "82",
+              "amount": "179,251"
+            },
+            {
+              "level": "二等奖(追加)",
+              "count": "18",
+              "amount": "143,401"
+            },
+            {
+              "level": "三等奖",
+              "count": "1,194",
+              "amount": "5,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "18,265",
+              "amount": "300"
+            },
+            {
+              "level": "五等奖",
+              "count": "65,657",
+              "amount": "150"
+            },
+            {
+              "level": "六等奖",
+              "count": "894,053",
+              "amount": "15"
+            },
+            {
+              "level": "七等奖",
+              "count": "9,178,639",
+              "amount": "5"
+            }
+          ]
+        }
+      ]
+    },
+    "qxc": {
+      "code": "26138",
+      "date": "2026-12-01",
+      "sales": "13,538,462",
+      "pool": "14,534,954.59",
+      "content": "",
+      "prizes": [
+        {
+          "level": "一等奖",
+          "count": "0",
+          "amount": "---"
+        },
+        {
+          "level": "二等奖",
+          "count": "3",
+          "amount": "84,538"
+        },
+        {
+          "level": "三等奖",
+          "count": "25",
+          "amount": "3,000"
+        },
+        {
+          "level": "四等奖",
+          "count": "973",
+          "amount": "500"
+        },
+        {
+          "level": "五等奖",
+          "count": "15,425",
+          "amount": "30"
+        },
+        {
+          "level": "六等奖",
+          "count": "614,689",
+          "amount": "5"
+        }
+      ],
+      "recentDetails": [
+        {
+          "code": "26138",
+          "date": "2026-12-01",
+          "sales": "13,538,462",
+          "pool": "14,534,954.59",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "3",
+              "amount": "84,538"
+            },
+            {
+              "level": "三等奖",
+              "count": "25",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "973",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "15,425",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "614,689",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26137",
+          "date": "2026-11-29",
+          "sales": "13,859,772",
+          "pool": "12,252,418.35",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "6",
+              "amount": "59,151"
+            },
+            {
+              "level": "三等奖",
+              "count": "27",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "1,093",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "14,863",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "433,766",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26136",
+          "date": "2026-11-27",
+          "sales": "20,421,234",
+          "pool": "9,058,256.90",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "11",
+              "amount": "32,332"
+            },
+            {
+              "level": "三等奖",
+              "count": "37",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "1,332",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "22,403",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "1,000,154",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26135",
+          "date": "2026-11-24",
+          "sales": "12,907,572",
+          "pool": "5,857,366.71",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "7",
+              "amount": "30,111"
+            },
+            {
+              "level": "三等奖",
+              "count": "21",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "1,097",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "15,751",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "626,574",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26134",
+          "date": "2026-11-22",
+          "sales": "13,204,226",
+          "pool": "3,960,337.46",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "11",
+              "amount": "39,298"
+            },
+            {
+              "level": "三等奖",
+              "count": "11",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "542",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "10,427",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "306,095",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26133",
+          "date": "2026-11-20",
+          "sales": "20,376,480",
+          "pool": "69,830.29",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "2",
+              "amount": "5,000,000"
+            },
+            {
+              "level": "二等奖",
+              "count": "10",
+              "amount": "38,960"
+            },
+            {
+              "level": "三等奖",
+              "count": "50",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "1,703",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "24,246",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "871,912",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26132",
+          "date": "2026-11-17",
+          "sales": "13,352,432",
+          "pool": "6,563,398.61",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "4",
+              "amount": "55,748"
+            },
+            {
+              "level": "三等奖",
+              "count": "24",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "923",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "13,857",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "672,712",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26131",
+          "date": "2026-11-15",
+          "sales": "13,587,752",
+          "pool": "4,556,469.10",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "2",
+              "amount": "130,721"
+            },
+            {
+              "level": "三等奖",
+              "count": "18",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "950",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "13,969",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "619,098",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26130",
+          "date": "2026-11-13",
+          "sales": "20,508,538",
+          "pool": "2,203,474.47",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "2",
+              "amount": "5,000,000"
+            },
+            {
+              "level": "二等奖",
+              "count": "2",
+              "amount": "194,550"
+            },
+            {
+              "level": "三等奖",
+              "count": "42",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "1,327",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "22,517",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "938,631",
+              "amount": "5"
+            }
+          ]
+        },
+        {
+          "code": "26129",
+          "date": "2026-11-10",
+          "sales": "13,315,804",
+          "pool": "8,701,557.71",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "0",
+              "amount": "---"
+            },
+            {
+              "level": "二等奖",
+              "count": "8",
+              "amount": "52,730"
+            },
+            {
+              "level": "三等奖",
+              "count": "12",
+              "amount": "3,000"
+            },
+            {
+              "level": "四等奖",
+              "count": "502",
+              "amount": "500"
+            },
+            {
+              "level": "五等奖",
+              "count": "10,538",
+              "amount": "30"
+            },
+            {
+              "level": "六等奖",
+              "count": "340,630",
+              "amount": "5"
+            }
+          ]
+        }
+      ]
+    },
+    "pl3": {
+      "code": "26322",
+      "date": "2026-12-02",
+      "sales": "42,122,288",
+      "pool": "0",
+      "content": "",
+      "prizes": [
+        {
+          "level": "直选",
+          "count": "10,564",
+          "amount": "1,040"
+        },
+        {
+          "level": "组选3",
+          "count": "0",
+          "amount": "346"
+        },
+        {
+          "level": "组选6",
+          "count": "54,027",
+          "amount": "173"
+        }
+      ],
+      "recentDetails": [
+        {
+          "code": "26322",
+          "date": "2026-12-02",
+          "sales": "42,122,288",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "10,564",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "54,027",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26321",
+          "date": "2026-12-01",
+          "sales": "41,610,396",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "15,168",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "33,694",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26320",
+          "date": "2026-11-30",
+          "sales": "42,127,546",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "8,774",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "36,347",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26319",
+          "date": "2026-11-29",
+          "sales": "40,005,600",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "15,398",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "65,236",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26318",
+          "date": "2026-11-28",
+          "sales": "39,515,302",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "6,647",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "21,490",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26317",
+          "date": "2026-11-27",
+          "sales": "42,899,370",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "17,689",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "23,010",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "0",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26316",
+          "date": "2026-11-26",
+          "sales": "42,175,346",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "7,063",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "25,239",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26315",
+          "date": "2026-11-25",
+          "sales": "41,945,828",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "7,840",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "27,860",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26314",
+          "date": "2026-11-24",
+          "sales": "40,622,142",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "8,476",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "40,724",
+              "amount": "173"
+            }
+          ]
+        },
+        {
+          "code": "26313",
+          "date": "2026-11-23",
+          "sales": "41,632,870",
+          "pool": "0",
+          "content": "",
+          "prizes": [
+            {
+              "level": "直选",
+              "count": "7,264",
+              "amount": "1,040"
+            },
+            {
+              "level": "组选3",
+              "count": "0",
+              "amount": "346"
+            },
+            {
+              "level": "组选6",
+              "count": "40,534",
+              "amount": "173"
+            }
+          ]
+        }
+      ]
+    },
+    "pl5": {
+      "code": "26322",
+      "date": "2026-12-02",
+      "sales": "21,942,728",
+      "pool": "4,670,790.42",
+      "content": "",
+      "prizes": [
+        {
+          "level": "一等奖",
+          "count": "285",
+          "amount": "100,000"
+        }
+      ],
+      "recentDetails": [
+        {
+          "code": "26322",
+          "date": "2026-12-02",
+          "sales": "21,942,728",
+          "pool": "4,670,790.42",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "285",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26321",
+          "date": "2026-12-01",
+          "sales": "21,731,054",
+          "pool": "22,418,853.70",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "143",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26320",
+          "date": "2026-11-30",
+          "sales": "21,733,682",
+          "pool": "26,070,637.24",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "50",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26319",
+          "date": "2026-11-29",
+          "sales": "21,119,666",
+          "pool": "20,421,133.06",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "136",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26318",
+          "date": "2026-11-28",
+          "sales": "21,213,234",
+          "pool": "23,672,496.72",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "422",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26317",
+          "date": "2026-11-27",
+          "sales": "24,221,926",
+          "pool": "55,478,012.06",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "49",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26316",
+          "date": "2026-11-26",
+          "sales": "22,549,196",
+          "pool": "48,509,268.32",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "38",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26315",
+          "date": "2026-11-25",
+          "sales": "21,753,916",
+          "pool": "41,260,162.28",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "69",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26314",
+          "date": "2026-11-24",
+          "sales": "21,237,992",
+          "pool": "37,500,743.44",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "119",
+              "amount": "100,000"
+            }
+          ]
+        },
+        {
+          "code": "26313",
+          "date": "2026-11-23",
+          "sales": "21,486,232",
+          "pool": "38,994,127.36",
+          "content": "",
+          "prizes": [
+            {
+              "level": "一等奖",
+              "count": "39",
+              "amount": "100,000"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

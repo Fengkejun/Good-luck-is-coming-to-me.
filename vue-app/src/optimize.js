@@ -27,7 +27,7 @@ export function diagnose(nums, G, extra) {
     msg: `历史占比 ${(oddP * 100).toFixed(1)}%`,
   });
 
-  if (G.key !== 'pl3') {
+  if (G.key !== 'pl3' && G.key !== 'fc3d') {
     const bigP = pct('big', st.big);
     items.push({
       k: '大小', v: `${st.big}:${nums.length - st.big}`,
@@ -88,7 +88,7 @@ export function adjustAdvice(d, G) {
   }
 
   /* 跨度 */
-  if (G.key !== 'pl3' && G.key !== 'kl8') {
+  if (G.key !== 'pl3' && G.key !== 'fc3d' && G.key !== 'kl8') {
     const spanP = pct('span', st.span);
     if (spanP < 0.15) {
       const mid = Object.entries(S.STATS.span).sort((a, b) => b[1] - a[1])[0][0];
@@ -164,9 +164,10 @@ export function optimizeGroup(nums, G, opts = {}) {
   let best = { nums: nums.slice(), score: scoreBefore, eff: effBefore, diag: before };
   const changed = [];
 
-  const all = Array.from({ length: G.main.max }, (_, i) => i + 1);
+  const minV = G.main.min != null ? G.main.min : 1;
+  const all = Array.from({ length: G.main.max - minV + 1 }, (_, i) => minV + i);
   const used = new Set(nums);
-  const pool = all.filter((v) => !used.has(v));
+  const pool = G.type === 'digit' ? all : all.filter((v) => !used.has(v));
 
   /* 剪枝用：组内号码需要保留的「区间骨架」—— 每个区间至少留 1 个位置，
      换号时优先找能让和值靠近历史均值、且不是同批已高频出现的号码 */
@@ -194,10 +195,11 @@ export function optimizeGroup(nums, G, opts = {}) {
     /* 第 1 轮：换 1 个号 */
     for (let i = 0; i < cur.length; i++) {
       for (const cand of usePool) {
-        if (cur.includes(cand)) continue;
+        if (G.type !== 'digit' && cur.includes(cand)) continue;
+        if (G.type === 'digit' && cur[i] === cand) continue;
         const next = cur.slice();
         next[i] = cand;
-        next.sort((a, b) => a - b);
+        if (G.type !== 'digit') next.sort((a, b) => a - b);
         const candRes = evalNext(next);
         if (better(candRes)) localBest = { ...candRes, out: cur[i], in: cand };
       }
